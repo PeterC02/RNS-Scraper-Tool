@@ -205,6 +205,89 @@ async function scrapeLseRns(): Promise<RnsAnnouncement[]> {
   return results;
 }
 
+async function scrapeNsm(): Promise<RnsAnnouncement[]> {
+  const results: RnsAnnouncement[] = [];
+  try {
+    // FCA National Storage Mechanism — official UK regulatory archive
+    // Search for "correction" in recent announcements
+    const nsmUrl =
+      "https://data.fca.org.uk/artefacts/NSM/NSM-Announcement?search=correction&pageSize=50";
+    const response = await fetchWithRetry(nsmUrl, {
+      headers: {
+        ...FETCH_HEADERS,
+        Accept: "text/html,application/xhtml+xml,application/json,*/*",
+      },
+      signal: AbortSignal.timeout(20000),
+    }, 2);
+
+    if (!response.ok) return results;
+    const contentType = response.headers.get("content-type") || "";
+
+    if (contentType.includes("json")) {
+      // JSON API response
+      const data = await response.json();
+      const items = data.results || data.items || data.data || [];
+      for (const item of items) {
+        const headline = item.headline || item.title || item.summary || "";
+        const company = item.company || item.issuer || item.companyName || "";
+        const dateStr = item.date || item.publishedDate || item.announcementDate || "";
+        const url = item.url || item.documentUrl || item.link || "";
+
+        if (!headline || !company) continue;
+        if (!isCorrectionHeadline(headline)) continue;
+
+        results.push({
+          id: generateId(company, headline, dateStr),
+          company,
+          ticker: item.ticker || item.tidm || "",
+          headline,
+          date: dateStr ? dateStr.split("T")[0] : new Date().toISOString().split("T")[0],
+          time: "",
+          category: extractCategory(headline),
+          url: url.startsWith("http") ? url : "",
+          source: "FCA (NSM)",
+          correctionType: "Correction",
+        });
+      }
+    } else {
+      // HTML response — parse the page
+      const html = await response.text();
+      const $ = cheerio.load(html);
+
+      $("tr, [class*='announcement'], [class*='result']").each((_: number, el: any) => {
+        const text = $(el).text();
+        const link = $(el).find("a").attr("href") || "";
+        const cells = $(el).find("td");
+
+        if (cells.length >= 2) {
+          const dateText = $(cells[0]).text().trim();
+          const company = $(cells[1]).text().trim();
+          const headline = cells.length >= 3 ? $(cells[2]).text().trim() : "";
+
+          if (!headline || !company) return;
+          if (!isCorrectionHeadline(headline)) return;
+
+          results.push({
+            id: generateId(company, headline, dateText),
+            company,
+            ticker: "",
+            headline,
+            date: dateText || new Date().toISOString().split("T")[0],
+            time: "",
+            category: extractCategory(headline),
+            url: link.startsWith("http") ? link : link ? `https://data.fca.org.uk${link}` : "",
+            source: "FCA (NSM)",
+            correctionType: "Correction",
+          });
+        }
+      });
+    }
+  } catch (err) {
+    console.log("FCA NSM scrape failed (non-critical):", err);
+  }
+  return results;
+}
+
 // ---------------------------------------------------------------------------
 // Correction detail fetching & verification
 // ---------------------------------------------------------------------------
@@ -681,13 +764,22 @@ export async function scrapeLatest(): Promise<ScrapeResult> {
     }
   }
 
-  // Source 2: LSE RNS (fallback)
+  // Source 2: LSE RNS
   try {
     const lseResults = await scrapeLseRns();
     allAnnouncements.push(...lseResults);
-    console.log(`LSE fallback: ${lseResults.length} corrections`);
+    console.log(`LSE RNS: ${lseResults.length} corrections`);
   } catch (err) {
-    console.log("LSE fallback failed (non-critical)");
+    console.log("LSE RNS scrape failed (non-critical)");
+  }
+
+  // Source 3: FCA National Storage Mechanism (official regulatory archive)
+  try {
+    const nsmResults = await scrapeNsm();
+    allAnnouncements.push(...nsmResults);
+    console.log(`FCA NSM: ${nsmResults.length} corrections`);
+  } catch (err) {
+    console.log("FCA NSM scrape failed (non-critical)");
   }
 
   // Deduplicate
@@ -728,7 +820,7 @@ export async function scrapeLatest(): Promise<ScrapeResult> {
     totalScraped,
     matchesFound: total,
     scrapedAt: new Date().toISOString(),
-    source: `Investegate (${added} new, ${total} total)`,
+    source: `Investegate + LSE + FCA NSM (${added} new, ${total} total)`,
   };
 }
 
