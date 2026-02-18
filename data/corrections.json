@@ -1,6 +1,86 @@
 {
   "announcements": [
     {
+      "id": "tretzg",
+      "company": "Griffin Mining Ltd.",
+      "ticker": "GFM",
+      "headline": "Correction To: Announcement of 12th February 2026",
+      "date": "2026-02-18",
+      "time": "07:00 AM",
+      "category": "Other",
+      "url": "https://www.investegate.co.uk/announcement/rns/griffin-mining-ltd---gfm/correction-to-announcement-of-12th-february-2026/9435114",
+      "source": "Investegate (RNS)",
+      "correctionType": "Correction",
+      "isCaseStudy": false,
+      "correctionDetail": {
+        "summary": "Griffin Mining Limited has issued a correction to its previous gold production announcement, clarifying assay information and confirming the accuracy of its assay results table. The company has commenced gold production in Zone III of the Yuan Long orebody at the Caijiaying Mine, with initial stopes contributing 5-10% of daily production. Ongoing drilling continues to expand the YL orebody and has defined a new, high-grade Fu Long feeder system. Significant true-width intercepts include UGCJY-6485 at 6.0m @ 31.5 g/t Au and UGCJY-6047 at 5.9m @ 71.2 g/t Au, with further drilling planned to expand the production footprint and resource.",
+        "bodyExcerpt": "Correction To: Announcement of 12th February 2026\n\n \n \n Summary by AI BETAClose X\n \n \n Griffin Mining Limited has issued a correction to its previous gold production announcement, clarifying assay information and confirming the accuracy of its assay results table. The company has commenced gold production in Zone III of the Yuan Long orebody at the Caijiaying Mine, with initial stopes contributing 5-10% of daily production. Ongoing drilling continues to expand the YL orebody and has defined a new, high-grade Fu Long feeder system. Significant true-width intercepts include UGCJY-6485 at 6.0m @ 31.5 g/t Au and UGCJY-6047 at 5.9m @ 71.2 g/t Au, with further drilling planned to expand the production footprint and resource.\n Disclaimer*\n \n \n \n\n \n\n Griffin Mining Limited 18 February 2026  \n\n           \n\n \n8th Floor, 54 Jermyn Street, London, SW1Y 6LX. United Kingdom\nTelephone: + 44 (0)20 7629 7772  Facsimile:  + 44 (0)20 7629 7773\nEmail: griffin@griffinmining.com\n \n18th February 2026\n \nCorre",
+        "errorType": "Numerical Error",
+        "isVerifiedCorrection": true,
+        "fetchedAt": "2026-02-18T11:03:00.872Z"
+      },
+      "auditFirm": {
+        "auditFirm": "BDO LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/search/companies?q=Griffin%20Mining%20Ltd.",
+        "companyNumber": "",
+        "lookupDate": "2026-02-18T11:06:33.567Z"
+      }
+    },
+    {
+      "id": "9gs94a",
+      "company": "Feedback",
+      "ticker": "FDBK",
+      "headline": "Correction: Half-year Report",
+      "date": "2026-02-17",
+      "time": "10:43 AM",
+      "category": "Other",
+      "url": "https://www.investegate.co.uk/announcement/rns/feedback--fdbk/correction-half-year-report/9434507",
+      "source": "Investegate (RNS)",
+      "correctionType": "Correction",
+      "isCaseStudy": false,
+      "correctionDetail": {
+        "summary": "Feedback PLC has issued a correction to its half-year report, clarifying that the prior period EPS number was incorrect. For the six months ending November 30, 2025, revenue was £0.41 million, a slight decrease from £0.45 million in the prior year, with Bleepa contributing 89%. The EBITDA loss widened to £1.61 million from £1.43 million, attributed to increased support staff and technology costs. Cash reserves stood at £3.82 million as of November 30, 2025, providing runway through mid-2027. The company highlights operational progress including integrations into key NHS systems and successful pathway implementations, positioning it for national scale in 2026/27.",
+        "bodyExcerpt": "Correction: Half-year Report\n\n \n \n Summary by AI BETAClose X\n \n \n Feedback PLC has issued a correction to its half-year report, clarifying that the prior period EPS number was incorrect. For the six months ending November 30, 2025, revenue was £0.41 million, a slight decrease from £0.45 million in the prior year, with Bleepa contributing 89%. The EBITDA loss widened to £1.61 million from £1.43 million, attributed to increased support staff and technology costs. Cash reserves stood at £3.82 million as of November 30, 2025, providing runway through mid-2027. The company highlights operational progress including integrations into key NHS systems and successful pathway implementations, positioning it for national scale in 2026/27.\n Disclaimer*\n \n \n \n\n \n\n Feedback PLC 17 February 2026  \n\nCorrection to the announcement number 2356T made at 07.00 on 17/02/26 (Half-year Report): The RNS included the wrong EPS number for the prior period earnings on the income statement and in the financial rev",
+        "errorType": "Numerical Error",
+        "isVerifiedCorrection": false,
+        "fetchedAt": "2026-02-18T11:03:01.236Z"
+      },
+      "auditFirm": {
+        "auditFirm": "Grant Thornton UK LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/search/companies?q=Feedback",
+        "companyNumber": "",
+        "lookupDate": "2026-02-18T11:06:33.570Z"
+      }
+    },
+    {
+      "id": "gvhwni",
+      "company": "Energean",
+      "ticker": "ENOG",
+      "headline": "TASE Ex-Dividend Date Correction",
+      "date": "2026-02-16",
+      "time": "06:07 PM",
+      "category": "Dividend",
+      "url": "https://www.investegate.co.uk/announcement/rns/energean--enog/tase-ex-dividend-date-correction/9433294",
+      "source": "Investegate (RNS)",
+      "correctionType": "Correction",
+      "isCaseStudy": false,
+      "correctionDetail": {
+        "summary": "Energean plc has issued a correction to its 4Q 2025 dividend declaration, specifically adjusting the ex-dividend date for the Tel Aviv Stock Exchange from March 5, 2026, to March 6, 2026, to comply with local requirements. All other dividend details, including the record date of March 6, 2026, and the payment date of March 30, 2026, remain unchanged for both the London and Tel Aviv Stock Exchanges, with dividends to be paid in US Dollars.",
+        "bodyExcerpt": "TASE Ex-Dividend Date Correction\n\n \n \n Summary by AI BETAClose X\n \n \n Energean plc has issued a correction to its 4Q 2025 dividend declaration, specifically adjusting the ex-dividend date for the Tel Aviv Stock Exchange from March 5, 2026, to March 6, 2026, to comply with local requirements. All other dividend details, including the record date of March 6, 2026, and the payment date of March 30, 2026, remain unchanged for both the London and Tel Aviv Stock Exchanges, with dividends to be paid in US Dollars.\n Disclaimer*\n \n \n \n\n \n\n Energean PLC 16 February 2026  \n\n Energean plc\n(\"Energean\" or the \"Company\")\n \nTASE Ex-Dividend Date Correction\nLondon, 16 February 2026 - Energean plc (LSE: ENOG, TASE: אנאג) issues a correction to the \"4Q 2025 Dividend Declaration\" announcement released 16 February 2026 at 07:00 under RNS No. 0413T. To align with TASE requirements, the ex-dividend date for the Tel Aviv Stock Exchange has been changed from 5 March 2026 to 6 March 2026. All other details in t",
+        "originalText": "5 March 2026",
+        "correctedText": "6 March 2026",
+        "errorType": "Numerical Error",
+        "isVerifiedCorrection": true,
+        "fetchedAt": "2026-02-18T11:05:21.997Z"
+      },
+      "auditFirm": {
+        "auditFirm": "EY",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/search/companies?q=Energean",
+        "companyNumber": "",
+        "lookupDate": "2026-02-18T11:06:33.572Z"
+      }
+    },
+    {
       "id": "hist023",
       "company": "Serco Group PLC",
       "ticker": "SRP",
@@ -291,6 +371,6 @@
       }
     }
   ],
-  "lastScrapedAt": "2026-02-18T10:51:18.030Z",
-  "totalScrapeRuns": 17
+  "lastScrapedAt": "2026-02-18T11:05:22.213Z",
+  "totalScrapeRuns": 19
 }

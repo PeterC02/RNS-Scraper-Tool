@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   scrapeLatest,
+  scrapeDeep,
   getStoredResults,
   fetchDetailsForStored,
   lookupAuditFirmsForStored,
@@ -156,10 +157,15 @@ export async function GET(request: NextRequest) {
 
     // action=stored returns cached results without scraping
     // action=scrape (default) scrapes live + merges with stored
-    const result =
-      action === "stored"
-        ? await getStoredResults()
-        : await scrapeLatest();
+    // action=deep-scrape goes back ~200 pages for historical corrections
+    let result;
+    if (action === "stored") {
+      result = await getStoredResults();
+    } else if (action === "deep-scrape") {
+      result = await scrapeDeep();
+    } else {
+      result = await scrapeLatest();
+    }
 
     return NextResponse.json(buildResponse(result));
   } catch (error) {

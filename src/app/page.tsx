@@ -62,6 +62,7 @@ export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<TabView>("leads");
   const [fetchingDetails, setFetchingDetails] = useState(false);
   const [lookingUpAuditors, setLookingUpAuditors] = useState(false);
+  const [deepScraping, setDeepScraping] = useState(false);
 
   // Load stored results on mount
   const loadStored = useCallback(async () => {
@@ -127,7 +128,24 @@ export default function Dashboard() {
     }
   }, []);
 
-  const anyLoading = loading || fetchingDetails || lookingUpAuditors;
+  const handleDeepScrape = useCallback(async () => {
+    setDeepScraping(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/scrape?action=deep-scrape");
+      const json: ScrapeResponse = await res.json();
+      if (!json.success) {
+        setError(json.error || "Deep scrape encountered an issue");
+      }
+      if (json.data) setData(json.data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Network error");
+    } finally {
+      setDeepScraping(false);
+    }
+  }, []);
+
+  const anyLoading = loading || fetchingDetails || lookingUpAuditors || deepScraping;
 
   const filteredLeads = data?.leads
     ?.filter((lead) => {
@@ -377,6 +395,21 @@ export default function Dashboard() {
                   className={cn("h-4 w-4", lookingUpAuditors && "animate-pulse")}
                 />
                 {lookingUpAuditors ? "Looking up..." : "Lookup Auditors"}
+              </button>
+              <button
+                onClick={handleDeepScrape}
+                disabled={anyLoading}
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold shadow-sm transition-all border",
+                  anyLoading
+                    ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+                    : "bg-white text-purple-700 border-purple-200 hover:bg-purple-50 active:bg-purple-100"
+                )}
+              >
+                <Search
+                  className={cn("h-4 w-4", deepScraping && "animate-pulse")}
+                />
+                {deepScraping ? "Deep scraping..." : "Deep Scrape (Historical)"}
               </button>
             </div>
           </div>

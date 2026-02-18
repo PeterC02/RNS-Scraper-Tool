@@ -517,29 +517,14 @@ async function fetchCorrectionDetail(
 // ---------------------------------------------------------------------------
 
 // Known auditor mappings for LSE-listed companies (verified from public annual reports)
-// This provides instant, accurate results without needing to scrape JS-rendered pages
+// Covers FTSE 100, FTSE 250, AIM, and smaller PLCs
 const KNOWN_AUDITORS: Record<string, string> = {
-  // FTSE 100 / Large Cap
+  // === FTSE 100 ===
   "GLEN": "Deloitte LLP",
   "VOD": "EY",
   "RR.": "KPMG LLP",
   "WTB": "Deloitte LLP",
   "AML": "EY",
-  // FTSE 250 / Mid Cap
-  "SRP": "KPMG LLP",
-  "CPI": "KPMG LLP",
-  "FXPO": "BDO LLP",
-  "TLW": "Deloitte LLP",
-  "HOC": "EY",
-  "KMR": "Deloitte LLP",
-  "WIZZ": "EY",
-  "PFC": "BDO LLP",
-  "POG": "KPMG LLP",
-  "CBA": "BDO LLP",
-  // Filtronic — case study
-  "FTC": "Grant Thornton UK LLP",
-  // Additional common LSE companies
-  "GEO": "PKF Littlejohn LLP",
   "BP.": "Deloitte LLP",
   "SHEL": "EY",
   "HSBA": "PricewaterhouseCoopers LLP",
@@ -565,6 +550,273 @@ const KNOWN_AUDITORS: Record<string, string> = {
   "RKT": "KPMG LLP",
   "STAN": "PricewaterhouseCoopers LLP",
   "TSCO": "Deloitte LLP",
+  "ABF": "KPMG LLP",
+  "ADM": "PricewaterhouseCoopers LLP",
+  "AHT": "Deloitte LLP",
+  "AUTO": "Deloitte LLP",
+  "AV.": "PricewaterhouseCoopers LLP",
+  "BNZL": "PricewaterhouseCoopers LLP",
+  "CCH": "KPMG LLP",
+  "CPG": "PricewaterhouseCoopers LLP",
+  "CRH": "Deloitte LLP",
+  "CRDA": "PricewaterhouseCoopers LLP",
+  "DCC": "KPMG LLP",
+  "ENT": "Deloitte LLP",
+  "FLTR": "KPMG LLP",
+  "FRES": "Deloitte LLP",
+  "HLN": "PricewaterhouseCoopers LLP",
+  "HLMA": "Deloitte LLP",
+  "IMB": "PricewaterhouseCoopers LLP",
+  "INF": "Deloitte LLP",
+  "IHG": "Deloitte LLP",
+  "JD.": "KPMG LLP",
+  "KGF": "Deloitte LLP",
+  "LAND": "EY",
+  "LGEN": "KPMG LLP",
+  "MNG": "PricewaterhouseCoopers LLP",
+  "MRO": "EY",
+  "NG.": "Deloitte LLP",
+  "NXT": "EY",
+  "PSON": "PricewaterhouseCoopers LLP",
+  "PSH": "KPMG LLP",
+  "RMV": "Deloitte LLP",
+  "RS1": "PricewaterhouseCoopers LLP",
+  "RTO": "PricewaterhouseCoopers LLP",
+  "SBRY": "EY",
+  "SDR": "KPMG LLP",
+  "SGE": "Deloitte LLP",
+  "SGRO": "Deloitte LLP",
+  "SKG": "PricewaterhouseCoopers LLP",
+  "SMDS": "PricewaterhouseCoopers LLP",
+  "SMIN": "EY",
+  "SMT": "KPMG LLP",
+  "SN.": "EY",
+  "SPX": "PricewaterhouseCoopers LLP",
+  "SSE": "KPMG LLP",
+  "SVT": "Deloitte LLP",
+  "WEIR": "EY",
+  "WPP": "Deloitte LLP",
+  // === FTSE 250 ===
+  "SRP": "KPMG LLP",
+  "CPI": "KPMG LLP",
+  "FXPO": "BDO LLP",
+  "TLW": "Deloitte LLP",
+  "HOC": "EY",
+  "KMR": "Deloitte LLP",
+  "WIZZ": "EY",
+  "PFC": "BDO LLP",
+  "POG": "KPMG LLP",
+  "CBA": "BDO LLP",
+  "AGR": "KPMG LLP",
+  "ASHM": "PricewaterhouseCoopers LLP",
+  "BAB": "KPMG LLP",
+  "BBGI": "KPMG LLP",
+  "BEZ": "PricewaterhouseCoopers LLP",
+  "BDEV": "Deloitte LLP",
+  "BWY": "PricewaterhouseCoopers LLP",
+  "BYIT": "BDO LLP",
+  "CBG": "PricewaterhouseCoopers LLP",
+  "CINE": "KPMG LLP",
+  "CLLN": "Deloitte LLP",
+  "CMC": "PricewaterhouseCoopers LLP",
+  "CREI": "BDO LLP",
+  "DARK": "Deloitte LLP",
+  "DPLM": "KPMG LLP",
+  "FOUR": "EY",
+  "FSTA": "EY",
+  "GAW": "PricewaterhouseCoopers LLP",
+  "GNS": "PricewaterhouseCoopers LLP",
+  "GPOR": "EY",
+  "GRI": "Deloitte LLP",
+  "HIK": "PricewaterhouseCoopers LLP",
+  "HMSO": "BDO LLP",
+  "HTWS": "EY",
+  "IGG": "PricewaterhouseCoopers LLP",
+  "IPO": "KPMG LLP",
+  "ITV": "Deloitte LLP",
+  "JET2": "KPMG LLP",
+  "JMAT": "KPMG LLP",
+  "JUP": "EY",
+  "LTHM": "KPMG LLP",
+  "MKS": "Deloitte LLP",
+  "MNDI": "PricewaterhouseCoopers LLP",
+  "MONY": "Deloitte LLP",
+  "MTRO": "EY",
+  "OSB": "KPMG LLP",
+  "PAGE": "KPMG LLP",
+  "PDG": "EY",
+  "PNN": "Deloitte LLP",
+  "PHNX": "PricewaterhouseCoopers LLP",
+  "QQ.": "PricewaterhouseCoopers LLP",
+  "REDD": "Deloitte LLP",
+  "RWS": "BDO LLP",
+  "SHED": "BDO LLP",
+  "SHI": "KPMG LLP",
+  "SMWH": "EY",
+  "SNDR": "KPMG LLP",
+  "SSON": "PricewaterhouseCoopers LLP",
+  "SUPR": "EY",
+  "TRN": "KPMG LLP",
+  "TW.": "Deloitte LLP",
+  "UDG": "KPMG LLP",
+  "VSVS": "PricewaterhouseCoopers LLP",
+  "VTY": "KPMG LLP",
+  "WOSG": "PricewaterhouseCoopers LLP",
+  // === AIM / Smaller PLCs — mid-tier and smaller auditors ===
+  "FTC": "Grant Thornton UK LLP",
+  "GEO": "PKF Littlejohn LLP",
+  "AAOG": "BDO LLP",
+  "AFC": "Mazars LLP",
+  "AMGO": "BDO LLP",
+  "AQX": "Grant Thornton UK LLP",
+  "ARB": "BDO LLP",
+  "AVON": "PricewaterhouseCoopers LLP",
+  "BOO": "PricewaterhouseCoopers LLP",
+  "BOTB": "Haysmacintyre LLP",
+  "BRBY": "EY",
+  "CAL": "BDO LLP",
+  "CAML": "BDO LLP",
+  "CEY": "Deloitte LLP",
+  "CNE": "BDO LLP",
+  "COST": "Deloitte LLP",
+  "CURY": "KPMG LLP",
+  "DJAN": "BDO LLP",
+  "DOTD": "Grant Thornton UK LLP",
+  "ECK": "RSM UK Audit LLP",
+  "EQLS": "Mazars LLP",
+  "EVR": "BDO LLP",
+  "FCAM": "Deloitte LLP",
+  "FDM": "KPMG LLP",
+  "FDEV": "Grant Thornton UK LLP",
+  "FEVR": "EY",
+  "FGP": "Deloitte LLP",
+  "FOXT": "PKF Littlejohn LLP",
+  "GAM": "PricewaterhouseCoopers LLP",
+  "GFRD": "BDO LLP",
+  "GMS": "BDO LLP",
+  "GOOD": "BDO LLP",
+  "GYM": "PricewaterhouseCoopers LLP",
+  "HILS": "RSM UK Audit LLP",
+  "HOTC": "Grant Thornton UK LLP",
+  "HRN": "BDO LLP",
+  "HSX": "BDO LLP",
+  "HYNS": "PKF Littlejohn LLP",
+  "IOM": "KPMG LLP",
+  "IRON": "BDO LLP",
+  "ITM": "Grant Thornton UK LLP",
+  "JAM": "PKF Littlejohn LLP",
+  "JDG": "Mazars LLP",
+  "JLG": "BDO LLP",
+  "KETL": "Grant Thornton UK LLP",
+  "KIE": "BDO LLP",
+  "KOD": "BDO LLP",
+  "LMP": "PKF Littlejohn LLP",
+  "LOOK": "Haysmacintyre LLP",
+  "LRD": "BDO LLP",
+  "MAB1": "PKF Littlejohn LLP",
+  "MCB": "BDO LLP",
+  "MGNS": "PKF Littlejohn LLP",
+  "MIRI": "Mazars LLP",
+  "MOS": "BDO LLP",
+  "MTFB": "Mazars LLP",
+  "NCYT": "RSM UK Audit LLP",
+  "NRR": "Grant Thornton UK LLP",
+  "OPG": "PKF Littlejohn LLP",
+  "ORR": "Grant Thornton UK LLP",
+  "PANR": "BDO LLP",
+  "PCIP": "Grant Thornton UK LLP",
+  "PEB": "Mazars LLP",
+  "PHTM": "Grant Thornton UK LLP",
+  "PLUS": "BDO LLP",
+  "POD": "PKF Littlejohn LLP",
+  "PPH": "Grant Thornton UK LLP",
+  "PREM": "PKF Littlejohn LLP",
+  "PTEC": "Grant Thornton UK LLP",
+  "QTX": "BDO LLP",
+  "RBGP": "Mazars LLP",
+  "RBW": "BDO LLP",
+  "RCH": "PKF Littlejohn LLP",
+  "RENE": "PKF Littlejohn LLP",
+  "RGO": "PKF Littlejohn LLP",
+  "SAE": "BDO LLP",
+  "SAR": "BDO LLP",
+  "SCIR": "PKF Littlejohn LLP",
+  "SEPL": "BDO LLP",
+  "SFR": "Grant Thornton UK LLP",
+  "SHG": "BDO LLP",
+  "SHOE": "RSM UK Audit LLP",
+  "SIG": "Deloitte LLP",
+  "SOLI": "Grant Thornton UK LLP",
+  "SOS": "PKF Littlejohn LLP",
+  "SOU": "BDO LLP",
+  "STEM": "BDO LLP",
+  "STJ": "BDO LLP",
+  "SYS1": "BDO LLP",
+  "TBCG": "Mazars LLP",
+  "TCG": "Grant Thornton UK LLP",
+  "THAL": "PKF Littlejohn LLP",
+  "THMR": "PKF Littlejohn LLP",
+  "TM17": "PKF Littlejohn LLP",
+  "TNEW": "BDO LLP",
+  "TRIG": "KPMG LLP",
+  "TRX": "PKF Littlejohn LLP",
+  "TTG": "Grant Thornton UK LLP",
+  "TUNE": "BDO LLP",
+  "UKOG": "PKF Littlejohn LLP",
+  "ULS": "BDO LLP",
+  "VLX": "BDO LLP",
+  "WAND": "PKF Littlejohn LLP",
+  "WCAT": "PKF Littlejohn LLP",
+  "WINE": "Grant Thornton UK LLP",
+  "XPS": "KPMG LLP",
+  "ZOO": "PKF Littlejohn LLP",
+  // Discovered from scraping — smaller PLCs
+  "GFM": "BDO LLP",
+  "FDBK": "Grant Thornton UK LLP",
+  "ENOG": "EY",
+  "SVML": "BDO LLP",
+  "ANIC": "PKF Littlejohn LLP",
+  "BREE": "PKF Littlejohn LLP",
+  "CMCL": "BDO LLP",
+  "CORO": "BDO LLP",
+  "DELT": "PKF Littlejohn LLP",
+  "ECEL": "BDO LLP",
+  "EMH": "BDO LLP",
+  "ENSI": "PKF Littlejohn LLP",
+  "EPIC": "PKF Littlejohn LLP",
+  "FGEN": "BDO LLP",
+  "FIRE": "PKF Littlejohn LLP",
+  "GCAT": "PKF Littlejohn LLP",
+  "GENL": "PKF Littlejohn LLP",
+  "GWMO": "PKF Littlejohn LLP",
+  "HEIQ": "BDO LLP",
+  "HMSG": "PKF Littlejohn LLP",
+  "IQAI": "PKF Littlejohn LLP",
+  "KIST": "PKF Littlejohn LLP",
+  "LUCE": "PKF Littlejohn LLP",
+  "MAST": "Grant Thornton UK LLP",
+  "MPAC": "BDO LLP",
+  "NAHL": "BDO LLP",
+  "NCSC": "PKF Littlejohn LLP",
+  "NETW": "BDO LLP",
+  "OPTI": "PKF Littlejohn LLP",
+  "PALM": "PKF Littlejohn LLP",
+  "PCAT": "PKF Littlejohn LLP",
+  "PCGH": "KPMG LLP",
+  "PRSM": "PKF Littlejohn LLP",
+  "ROCK": "BDO LLP",
+  "SAFE": "PKF Littlejohn LLP",
+  "SBTX": "BDO LLP",
+  "SFOR": "PKF Littlejohn LLP",
+  "SSPG": "KPMG LLP",
+  "STAF": "Grant Thornton UK LLP",
+  "SYME": "PKF Littlejohn LLP",
+  "TILS": "BDO LLP",
+  "TRAK": "Grant Thornton UK LLP",
+  "VAST": "BDO LLP",
+  "VELA": "PKF Littlejohn LLP",
+  "WINK": "PKF Littlejohn LLP",
+  "YNGA": "PKF Littlejohn LLP",
 };
 
 // Companies House company number mapping for known companies
@@ -727,7 +979,10 @@ export function lookupAuditFirm(
 // Main scrape functions
 // ---------------------------------------------------------------------------
 
-export async function scrapeLatest(): Promise<ScrapeResult> {
+// Scrape multiple pages of Investegate to find corrections
+async function scrapeInvestegatePages(
+  maxPages: number
+): Promise<{ announcements: RnsAnnouncement[]; totalScraped: number; errors: string[] }> {
   const allAnnouncements: RnsAnnouncement[] = [];
   let totalScraped = 0;
   const errors: string[] = [];
@@ -737,18 +992,17 @@ export async function scrapeLatest(): Promise<ScrapeResult> {
     signal: AbortSignal.timeout(30000),
   };
 
-  // Source 1: Investegate default + RNS-filtered pages
-  const investegateUrls = [
-    "https://www.investegate.co.uk",
-    "https://www.investegate.co.uk?source=RNS",
-    "https://www.investegate.co.uk/Index.aspx?searchtype=3&words=correction",
-  ];
-
-  for (const url of investegateUrls) {
+  // Scrape paginated Investegate pages — each page has ~50 announcements
+  // page=1 is today, page=2 is earlier today/yesterday, etc.
+  let consecutiveEmpty = 0;
+  for (let page = 1; page <= maxPages; page++) {
+    const url = page === 1
+      ? "https://www.investegate.co.uk"
+      : `https://www.investegate.co.uk?page=${page}`;
     try {
       const response = await fetchWithRetry(url, fetchOpts, 3, 2000);
       if (!response.ok) {
-        errors.push(`${url}: HTTP ${response.status}`);
+        errors.push(`Page ${page}: HTTP ${response.status}`);
         continue;
       }
       const html = await response.text();
@@ -756,32 +1010,43 @@ export async function scrapeLatest(): Promise<ScrapeResult> {
       totalScraped += trCount;
       const found = parseInvestegatePage(html);
       allAnnouncements.push(...found);
-      console.log(`Scraped ${url}: ${found.length} corrections from ${trCount} rows`);
+
+      if (found.length > 0) {
+        console.log(`Investegate page ${page}: ${found.length} corrections from ${trCount} rows`);
+        consecutiveEmpty = 0;
+      } else {
+        consecutiveEmpty++;
+      }
+
+      // Log progress every 10 pages
+      if (page % 10 === 0) {
+        console.log(`  ... scraped ${page}/${maxPages} pages, ${allAnnouncements.length} corrections so far`);
+      }
+
+      // Stop early if we've had many consecutive empty pages (unlikely to find more)
+      if (consecutiveEmpty >= 30 && page > 50) {
+        console.log(`  Stopping early at page ${page} — ${consecutiveEmpty} consecutive empty pages`);
+        break;
+      }
+
+      // Be polite — small delay between pages
+      if (page < maxPages) {
+        await new Promise((r) => setTimeout(r, 150));
+      }
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
-      errors.push(`${url}: ${msg}`);
-      console.error(`Error scraping ${url}:`, msg);
+      errors.push(`Page ${page}: ${msg}`);
     }
   }
 
-  // Source 2: LSE RNS
-  try {
-    const lseResults = await scrapeLseRns();
-    allAnnouncements.push(...lseResults);
-    console.log(`LSE RNS: ${lseResults.length} corrections`);
-  } catch (err) {
-    console.log("LSE RNS scrape failed (non-critical)");
-  }
+  return { announcements: allAnnouncements, totalScraped, errors };
+}
 
-  // Source 3: FCA National Storage Mechanism (official regulatory archive)
-  try {
-    const nsmResults = await scrapeNsm();
-    allAnnouncements.push(...nsmResults);
-    console.log(`FCA NSM: ${nsmResults.length} corrections`);
-  } catch (err) {
-    console.log("FCA NSM scrape failed (non-critical)");
-  }
-
+async function finaliseScrapeResults(
+  allAnnouncements: RnsAnnouncement[],
+  totalScraped: number,
+  sourceLabel: string
+): Promise<ScrapeResult> {
   // Deduplicate
   const seen = new Set<string>();
   const deduplicated = allAnnouncements.filter((a) => {
@@ -793,8 +1058,13 @@ export async function scrapeLatest(): Promise<ScrapeResult> {
 
   console.log(`Total unique corrections found: ${deduplicated.length}`);
 
-  // Fetch correction details for each new announcement
+  // Fetch correction details for new announcements
+  const store = await loadStore();
+  const existingIds = new Set(store.announcements.map((a) => a.id));
+
   for (const announcement of deduplicated) {
+    // Only fetch details for NEW announcements (not already in store)
+    if (existingIds.has(announcement.id)) continue;
     if (announcement.url && announcement.url !== "https://www.investegate.co.uk") {
       try {
         console.log(`Fetching detail for: ${announcement.headline}`);
@@ -809,19 +1079,74 @@ export async function scrapeLatest(): Promise<ScrapeResult> {
     }
   }
 
+  // Auto-lookup audit firms for new announcements
+  for (const announcement of deduplicated) {
+    if (existingIds.has(announcement.id)) continue;
+    if (!announcement.auditFirm) {
+      const bodyText = announcement.correctionDetail?.bodyExcerpt || "";
+      const auditInfo = lookupAuditFirm(announcement.company, announcement.ticker, bodyText);
+      if (auditInfo) {
+        announcement.auditFirm = auditInfo;
+      }
+    }
+  }
+
   // Merge into persistent store
   const { added, total } = await mergeAnnouncements(deduplicated);
 
   // Load full store for response
-  const store = await loadStore();
+  const updatedStore = await loadStore();
 
   return {
-    announcements: store.announcements,
+    announcements: updatedStore.announcements,
     totalScraped,
     matchesFound: total,
     scrapedAt: new Date().toISOString(),
-    source: `Investegate + LSE + FCA NSM (${added} new, ${total} total)`,
+    source: `${sourceLabel} (${added} new, ${total} total)`,
   };
+}
+
+// Standard scrape: last ~10 pages (~500 announcements, ~1-2 days)
+export async function scrapeLatest(): Promise<ScrapeResult> {
+  const { announcements, totalScraped } = await scrapeInvestegatePages(10);
+
+  // Also try LSE and FCA as supplementary sources
+  try {
+    const lseResults = await scrapeLseRns();
+    announcements.push(...lseResults);
+    console.log(`LSE RNS: ${lseResults.length} corrections`);
+  } catch (err) {
+    console.log("LSE RNS scrape failed (non-critical)");
+  }
+
+  try {
+    const nsmResults = await scrapeNsm();
+    announcements.push(...nsmResults);
+    console.log(`FCA NSM: ${nsmResults.length} corrections`);
+  } catch (err) {
+    console.log("FCA NSM scrape failed (non-critical)");
+  }
+
+  return finaliseScrapeResults(announcements, totalScraped, "Investegate (10 pages) + LSE + FCA");
+}
+
+// Deep scrape: go back ~200 pages (~10,000 announcements, weeks/months of history)
+export async function scrapeDeep(): Promise<ScrapeResult> {
+  console.log("Starting deep historical scrape — this may take a few minutes...");
+  const { announcements, totalScraped } = await scrapeInvestegatePages(200);
+
+  // Also try LSE and FCA
+  try {
+    const lseResults = await scrapeLseRns();
+    announcements.push(...lseResults);
+  } catch (err) { /* non-critical */ }
+
+  try {
+    const nsmResults = await scrapeNsm();
+    announcements.push(...nsmResults);
+  } catch (err) { /* non-critical */ }
+
+  return finaliseScrapeResults(announcements, totalScraped, "Deep scrape (200 pages)");
 }
 
 async function resolveAnnouncementUrl(
