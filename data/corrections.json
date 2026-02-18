@@ -1,59 +1,6 @@
 {
   "announcements": [
     {
-      "id": "35fh8n",
-      "company": "GEO Exploration Limited",
-      "ticker": "GEO",
-      "headline": "Replacement -Directors' Equity & Warrant Extension",
-      "date": "2026-02-16",
-      "time": "07:00 AM",
-      "category": "Director/Board",
-      "url": "https://www.investegate.co.uk/announcement/rns/geo-exploration-limited--geo/replacement-directors-equity-warrant-extension/9431341",
-      "source": "Investegate (RNS)",
-      "correctionType": "Replacement",
-      "correctionDetail": {
-        "summary": "GEO Exploration Limited has issued a replacement announcement regarding director remuneration, warrant extensions, and option awards, correcting an error in the previous disclosure. The company has issued new ordinary shares to directors as part of their remuneration packages, including 54,975,000 shares to Azib Khan valued at £76,965, and aggregate shares to Hamza Choudhry and Omar Ahmad. Additionally, the expiry date for all remaining warrants from the August 2023 placing has been extended by 36 months to September 2029. The Board has also approved awards of share options to directors, totaling 490,000,000 options with an exercise price of 0.1211p, subject to performance and time-based vesting conditions. These arrangements are intended to align management interests with shareholders and preserve cash resources.",
-        "bodyExcerpt": "Replacement -Directors' Equity & Warrant Extension\n\n \n \n Summary by AI BETAClose X\n \n \n GEO Exploration Limited has issued a replacement announcement regarding director remuneration, warrant extensions, and option awards, correcting an error in the previous disclosure. The company has issued new ordinary shares to directors as part of their remuneration packages, including 54,975,000 shares to Azib Khan valued at £76,965, and aggregate shares to Hamza Choudhry and Omar Ahmad. Additionally, the expiry date for all remaining warrants from the August 2023 placing has been extended by 36 months to September 2029. The Board has also approved awards of share options to directors, totaling 490,000,000 options with an exercise price of 0.1211p, subject to performance and time-based vesting conditions. These arrangements are intended to align management interests with shareholders and preserve cash resources.\n Disclaimer*\n \n \n \n\n \n\n Geo Exploration Limited 16 February 2026  \n\n16 February 2026\n ",
-        "fetchedAt": "2026-02-16T08:25:28.247Z"
-      }
-    },
-    {
-      "id": "hist019",
-      "company": "CEIBA Investments Limited NPV",
-      "ticker": "CBA",
-      "headline": "Statement re Second Amendment of Bond Instrument",
-      "date": "2026-02-13",
-      "time": "10:00 AM",
-      "category": "Other",
-      "url": "https://www.investegate.co.uk",
-      "source": "Investegate (RNS)",
-      "correctionType": "Amendment"
-    },
-    {
-      "id": "hist014",
-      "company": "Glencore PLC",
-      "ticker": "GLEN",
-      "headline": "Replacement: Holding(s) in Company",
-      "date": "2026-02-10",
-      "time": "01:45 PM",
-      "category": "Share Capital",
-      "url": "https://www.investegate.co.uk",
-      "source": "Historical (RNS)",
-      "correctionType": "Replacement"
-    },
-    {
-      "id": "hist012",
-      "company": "Tullow Oil PLC",
-      "ticker": "TLW",
-      "headline": "Replacement: Director/PDMR Shareholding",
-      "date": "2026-02-07",
-      "time": "12:00 PM",
-      "category": "Director/Board",
-      "url": "https://www.investegate.co.uk",
-      "source": "Historical (RNS)",
-      "correctionType": "Replacement"
-    },
-    {
       "id": "hist023",
       "company": "Serco Group PLC",
       "ticker": "SRP",
@@ -63,31 +10,13 @@
       "category": "Director/Board",
       "url": "https://www.investegate.co.uk",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
-    },
-    {
-      "id": "hist004",
-      "company": "Aston Martin Lagonda Global Holdings PLC",
-      "ticker": "AML",
-      "headline": "Replacement: Total Voting Rights",
-      "date": "2026-02-03",
-      "time": "04:30 PM",
-      "category": "Share Capital",
-      "url": "https://www.investegate.co.uk",
-      "source": "Historical (RNS)",
-      "correctionType": "Replacement"
-    },
-    {
-      "id": "hist021",
-      "company": "Hochschild Mining PLC",
-      "ticker": "HOC",
-      "headline": "Replacement: Holding(s) in Company",
-      "date": "2026-02-01",
-      "time": "11:00 AM",
-      "category": "Share Capital",
-      "url": "https://www.investegate.co.uk",
-      "source": "Historical (RNS)",
-      "correctionType": "Replacement"
+      "correctionType": "Correction",
+      "auditFirm": {
+        "auditFirm": "KPMG LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/02048608",
+        "companyNumber": "02048608",
+        "lookupDate": "2026-02-18T10:26:29.113Z"
+      }
     },
     {
       "id": "hist009",
@@ -97,57 +26,21 @@
       "date": "2026-01-30",
       "time": "08:15 AM",
       "category": "Share Capital",
-      "url": "https://www.investegate.co.uk",
+      "url": "https://www.investegate.co.uk/announcement/rns/whitbread--wtb/total-voting-rights/9401143",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
-    },
-    {
-      "id": "hist017",
-      "company": "Capita PLC",
-      "ticker": "CPI",
-      "headline": "Replacement: Annual Report and Accounts",
-      "date": "2026-01-25",
-      "time": "07:00 AM",
-      "category": "Results",
-      "url": "https://www.investegate.co.uk",
-      "source": "Historical (RNS)",
-      "correctionType": "Replacement"
-    },
-    {
-      "id": "hist002",
-      "company": "Rolls-Royce Holdings PLC",
-      "ticker": "RR.",
-      "headline": "Replacement: Director/PDMR Shareholding",
-      "date": "2026-01-22",
-      "time": "12:15 PM",
-      "category": "Director/Board",
-      "url": "https://www.investegate.co.uk",
-      "source": "Historical (RNS)",
-      "correctionType": "Replacement"
-    },
-    {
-      "id": "hist025",
-      "company": "Wizz Air Holdings PLC",
-      "ticker": "WIZZ",
-      "headline": "Replacement: Total Voting Rights",
-      "date": "2026-01-20",
-      "time": "04:30 PM",
-      "category": "Share Capital",
-      "url": "https://www.investegate.co.uk",
-      "source": "Historical (RNS)",
-      "correctionType": "Replacement"
-    },
-    {
-      "id": "hist011",
-      "company": "Centamin PLC",
-      "ticker": "CEY",
-      "headline": "Replacement: Holding(s) in Company",
-      "date": "2026-01-17",
-      "time": "03:00 PM",
-      "category": "Share Capital",
-      "url": "https://www.investegate.co.uk",
-      "source": "Historical (RNS)",
-      "correctionType": "Replacement"
+      "correctionType": "Correction",
+      "correctionDetail": {
+        "summary": "Whitbread PLC has announced that as of January 30, 2026, its total issued ordinary shares were 181,278,679, with 12,454,718 held in treasury, resulting in 168,823,961 voting rights. Shareholders should use this figure of 168,823,961 as the denominator for calculating any required notifications of interests or changes to interests under the FCA's Disclosure and Transparency rules.",
+        "bodyExcerpt": "Total Voting Rights\n\n \n \n Summary by AI BETAClose X\n \n \n Whitbread PLC has announced that as of January 30, 2026, its total issued ordinary shares were 181,278,679, with 12,454,718 held in treasury, resulting in 168,823,961 voting rights. Shareholders should use this figure of 168,823,961 as the denominator for calculating any required notifications of interests or changes to interests under the FCA's Disclosure and Transparency rules.\n Disclaimer*\n \n \n \n\n \n\n Whitbread PLC 02 February 2026  \n\nWhitbread PLC\n \nVoting Rights and Capital\n \nIn accordance with the Disclosure and Transparency rule 5.6.1, Whitbread PLC is required to notify the market of the following:\n \nAt the close of business on 30/01/2026, Whitbread PLC had 181,278,679 ordinary shares in issue, of which 12,454,718 were held in Treasury, therefore, the total number of voting rights in Whitbread PLC was 168,823,961. The ordinary shares have a nominal value of 76 122/153p each.\n \nThe above figure of 168,823,961 shares may be ",
+        "fetchedAt": "2026-02-16T08:40:19.379Z",
+        "isVerifiedCorrection": true
+      },
+      "auditFirm": {
+        "auditFirm": "Deloitte LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/00029423",
+        "companyNumber": "00029423",
+        "lookupDate": "2026-02-18T10:26:29.115Z"
+      }
     },
     {
       "id": "hist001",
@@ -157,33 +50,22 @@
       "date": "2026-01-15",
       "time": "07:30 AM",
       "category": "Results",
-      "url": "https://www.investegate.co.uk",
+      "url": "https://www.investegate.co.uk/announcement/rns/glencore--glen/preliminary-results-2025/9435223",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
-    },
-    {
-      "id": "hist022",
-      "company": "Kenmare Resources PLC",
-      "ticker": "KMR",
-      "headline": "Replacement: Annual Results",
-      "date": "2026-01-12",
-      "time": "07:00 AM",
-      "category": "Results",
-      "url": "https://www.investegate.co.uk",
-      "source": "Historical (RNS)",
-      "correctionType": "Replacement"
-    },
-    {
-      "id": "hist006",
-      "company": "Vodafone Group PLC",
-      "ticker": "VOD",
-      "headline": "Replacement: Block Listing Six Monthly Return",
-      "date": "2026-01-08",
-      "time": "11:00 AM",
-      "category": "Other",
-      "url": "https://www.investegate.co.uk",
-      "source": "Historical (RNS)",
-      "correctionType": "Replacement"
+      "correctionType": "Correction",
+      "correctionDetail": {
+        "summary": "Glencore reported preliminary results for 2025, highlighting strong operational performance and progress on its copper-led growth strategy, with copper production targeted at approximately 1.6 million tonnes by 2035. The company achieved its production guidance for key commodities and saw a significant increase in second-half copper production of over 500 kilotonnes, driven by improved grades at several operations. Glencore's portfolio was optimized through acquisitions and disposals, including the potential sale of a 40% interest in DRC copper and cobalt assets. While Adjusted EBITDA was down 6% year-on-year to $13.5 billion, the second half showed strong momentum with a 49% increase over the first half. The company announced a total cash distribution to shareholders of $17c per share, totaling approximately $2 billion, comprising a base distribution of $10c and a top-up distribution of $7c, supported by the value of its Bunge shares.",
+        "bodyExcerpt": "Preliminary Results 2025\n\n \n \n Summary by AI BETAClose X\n \n \n Glencore reported preliminary results for 2025, highlighting strong operational performance and progress on its copper-led growth strategy, with copper production targeted at approximately 1.6 million tonnes by 2035. The company achieved its production guidance for key commodities and saw a significant increase in second-half copper production of over 500 kilotonnes, driven by improved grades at several operations. Glencore's portfolio was optimized through acquisitions and disposals, including the potential sale of a 40% interest in DRC copper and cobalt assets. While Adjusted EBITDA was down 6% year-on-year to $13.5 billion, the second half showed strong momentum with a 49% increase over the first half. The company announced a total cash distribution to shareholders of $17c per share, totaling approximately $2 billion, comprising a base distribution of $10c and a top-up distribution of $7c, supported by the value of its Bu",
+        "errorType": "Numerical Error",
+        "isVerifiedCorrection": false,
+        "fetchedAt": "2026-02-18T10:06:10.766Z"
+      },
+      "auditFirm": {
+        "auditFirm": "Deloitte LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/14667870",
+        "companyNumber": "14667870",
+        "lookupDate": "2026-02-18T10:26:29.118Z"
+      }
     },
     {
       "id": "hist015",
@@ -195,7 +77,13 @@
       "category": "Other",
       "url": "https://www.investegate.co.uk",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
+      "correctionType": "Correction",
+      "auditFirm": {
+        "auditFirm": "KPMG LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/02048608",
+        "companyNumber": "02048608",
+        "lookupDate": "2026-02-18T10:26:29.113Z"
+      }
     },
     {
       "id": "hist010",
@@ -205,9 +93,21 @@
       "date": "2025-12-20",
       "time": "10:30 AM",
       "category": "Meeting",
-      "url": "https://www.investegate.co.uk",
+      "url": "https://www.investegate.co.uk/announcement/rns/hochschild-mining--hoc/result-of-agm/8927140",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
+      "correctionType": "Correction",
+      "correctionDetail": {
+        "summary": " Hochschild Mining PLC 12 June 2025   ​_________________________________________________________________________________  Hochschild Mining PLC (the \"Company\") announces the results detailed below of the poll taken at the Annual General Meeting (the \"AGM\") held earlier today at which all proposed resolutions were passed. As previously announced, the following changes in Board composition and responsibilities took effect at the conclusion of the AGM: -  Michael Rawlinson retired from the Board;",
+        "bodyExcerpt": "Result of AGM\n\n \n\n Hochschild Mining PLC 12 June 2025  \n\n​_________________________________________________________________________________ \n12 June 2025\n \n \nResult of AGM\n \n \nHochschild Mining PLC (the \"Company\") announces the results detailed below of the poll taken at the Annual General Meeting (the \"AGM\") held earlier today at which all proposed resolutions were passed.\n \nAs previously announced, the following changes in Board composition and responsibilities took effect at the conclusion of the AGM:\n \n-  Michael Rawlinson retired from the Board;\n-  Tracey Kerr, current Independent Non-Executive Director replaced Michael Rawlinson as Senior Independent Director;\n-  Jill Gardiner, current Independent Non-Executive Director, assumed the role of Chair of the Remuneration Committee; and\n- Andrew Wray was appointed to the Board as an Independent Non-Executive Director and as a member of the Audit, Nomination and Remuneration Committees (see announcement dated 24 January 2025 for further",
+        "fetchedAt": "2026-02-16T08:40:22.291Z",
+        "isVerifiedCorrection": true
+      },
+      "auditFirm": {
+        "auditFirm": "EY",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/05777693",
+        "companyNumber": "05777693",
+        "lookupDate": "2026-02-18T10:26:29.121Z"
+      }
     },
     {
       "id": "hist003",
@@ -219,7 +119,13 @@
       "category": "Share Capital",
       "url": "https://www.investegate.co.uk",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
+      "correctionType": "Correction",
+      "auditFirm": {
+        "auditFirm": "BDO LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/FC042865",
+        "companyNumber": "FC042865",
+        "lookupDate": "2026-02-18T10:26:29.124Z"
+      }
     },
     {
       "id": "hist020",
@@ -229,21 +135,21 @@
       "date": "2025-12-15",
       "time": "02:00 PM",
       "category": "Director/Board",
-      "url": "https://www.investegate.co.uk",
+      "url": "https://www.investegate.co.uk/announcement/rns/aston-martin-lagonda-global-holdings--aml/director-pdmr-shareholding/9099376",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
-    },
-    {
-      "id": "hist008",
-      "company": "Ferrexpo PLC",
-      "ticker": "FXPO",
-      "headline": "Replacement: Half Year Results",
-      "date": "2025-12-12",
-      "time": "07:00 AM",
-      "category": "Results",
-      "url": "https://www.investegate.co.uk",
-      "source": "Historical (RNS)",
-      "correctionType": "Replacement"
+      "correctionType": "Correction",
+      "correctionDetail": {
+        "summary": "On September 9, 2025, Aston Martin Lagonda Global Holdings plc announced the grant of 2025 Share Incentive Plan (SIP) awards to eligible UK employees, including key executives. Chief Executive Officer Adrian Hallmark and Chief Financial Officer Doug Lafferty each received 500 ordinary shares in the Company as part of this award. The price per share for this transaction was £0. This grant aligns with the Remuneration Policy approved in 2025 and will be detailed in the upcoming Directors' Remuneration Report. The transaction occurred outside a trading venue.",
+        "bodyExcerpt": "Director/PDMR Shareholding\n\n \n \n Summary by AI BETAClose X\n \n \n On September 9, 2025, Aston Martin Lagonda Global Holdings plc announced the grant of 2025 Share Incentive Plan (SIP) awards to eligible UK employees, including key executives. Chief Executive Officer Adrian Hallmark and Chief Financial Officer Doug Lafferty each received 500 ordinary shares in the Company as part of this award. The price per share for this transaction was £0. This grant aligns with the Remuneration Policy approved in 2025 and will be detailed in the upcoming Directors' Remuneration Report. The transaction occurred outside a trading venue.\n\n Disclaimer*\n \n \n \n\n \n\n Aston Martin Lagonda Glob.Hldgs PLC 10 September 2025  \n\n \n10 September 2025\n \nAston Martin Lagonda Global Holdings plc (the 'Company')\n \nAward of shares to PDMRs under the Aston Martin Lagonda Share Incentive Plan\nThe Aston Martin Lagonda Share Incentive Plan is an all-employee share plan and the 2025 free share award of 500 ordinary shares in t",
+        "fetchedAt": "2026-02-16T08:40:23.351Z",
+        "isVerifiedCorrection": true
+      },
+      "auditFirm": {
+        "auditFirm": "EY",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/11488166",
+        "companyNumber": "11488166",
+        "lookupDate": "2026-02-18T10:26:29.125Z"
+      }
     },
     {
       "id": "hist024",
@@ -255,7 +161,13 @@
       "category": "Director/Board",
       "url": "https://www.investegate.co.uk",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
+      "correctionType": "Correction",
+      "auditFirm": {
+        "auditFirm": "EY",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/FC026418",
+        "companyNumber": "FC026418",
+        "lookupDate": "2026-02-18T10:26:29.127Z"
+      }
     },
     {
       "id": "hist005",
@@ -265,9 +177,21 @@
       "date": "2025-12-05",
       "time": "07:00 AM",
       "category": "Trading Update",
-      "url": "https://www.investegate.co.uk",
+      "url": "https://www.investegate.co.uk/announcement/rns/tullow-oil--tlw/january-trading-statement-and-operational-update/8712522",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
+      "correctionType": "Correction",
+      "correctionDetail": {
+        "summary": "January Trading Statement and Operational Update  Tullow Oil PLC 30 January 2025   January Trading Statement and Operational Update  Sustainable free cash flow supports continued deleveraging Successful resolution to Ghana tax arbitration",
+        "bodyExcerpt": "January Trading Statement and Operational Update\n\n \n\n Tullow Oil PLC 30 January 2025  \n\nTullow Oil plc\n\nJanuary Trading Statement and Operational Update\n Sustainable free cash flow supports continued deleveraging\nSuccessful resolution to Ghana tax arbitration\nCost efficient Ghana drilling to resume in May 2025\n \n30 January 2025 - Tullow Oil plc (Tullow) issues the following statement in advance of the Group's 2024 Full Year Results. The information contained herein has not been audited and may be subject to further review and amendment.\nRahul Dhir, Chief Executive Officer, Tullow, commented today:\n\"Over the last four years, through our commitment to operational excellence and prudent implementation of efficiencies we have continued to generate free cash flow and have significantly reduced our net debt from c.$2.81 billion to c.$1.45 billion. Our improved balance sheet, alongside the extension of our revolving credit facility, positions us well as we look to manage our debt maturities a",
+        "fetchedAt": "2026-02-16T08:40:25.823Z",
+        "isVerifiedCorrection": true
+      },
+      "auditFirm": {
+        "auditFirm": "Deloitte LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/03919249",
+        "companyNumber": "03919249",
+        "lookupDate": "2026-02-18T10:26:29.129Z"
+      }
     },
     {
       "id": "hist016",
@@ -277,9 +201,21 @@
       "date": "2025-12-01",
       "time": "04:00 PM",
       "category": "Share Capital",
-      "url": "https://www.investegate.co.uk",
+      "url": "https://www.investegate.co.uk/announcement/mfn/capita--cpi/total-voting-rights/9401813",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
+      "correctionType": "Correction",
+      "correctionDetail": {
+        "summary": "Capita plc has announced that as of January 31, 2026, its total issued share capital comprises 120,030,667 ordinary shares, each with one voting right, resulting in a total of 120,030,667 voting rights. The company holds no shares in treasury, and the 267,094 shares held by the Capita Employee Benefit Trust are excluded from the Earnings Per Share calculation. This figure of 120,030,667 will serve as the denominator for shareholders determining notification requirements under the FCA's Disclosure Guidance and Transparency Rules.",
+        "bodyExcerpt": "Total Voting Rights\n\n \n \n Summary by AI BETAClose X\n \n \n Capita plc has announced that as of January 31, 2026, its total issued share capital comprises 120,030,667 ordinary shares, each with one voting right, resulting in a total of 120,030,667 voting rights. The company holds no shares in treasury, and the 267,094 shares held by the Capita Employee Benefit Trust are excluded from the Earnings Per Share calculation. This figure of 120,030,667 will serve as the denominator for shareholders determining notification requirements under the FCA's Disclosure Guidance and Transparency Rules.\n Disclaimer*\n \n \n \n\n \n 2 February 2026Capita plc(the “Company”)Voting Rights and CapitalNotification of alteration to total voting rights in accordance with the FCA's Disclosure Guidance and Transparency Rules provision 5.6.1R.The Company advises that its capital consists of 120,030,667 ordinary shares of 31 pence each, as at 31 January 2026. The voting rights of these shares are identical with each share",
+        "fetchedAt": "2026-02-16T08:40:26.678Z",
+        "isVerifiedCorrection": true
+      },
+      "auditFirm": {
+        "auditFirm": "KPMG LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/02081330",
+        "companyNumber": "02081330",
+        "lookupDate": "2026-02-18T10:26:29.131Z"
+      }
     },
     {
       "id": "hist007",
@@ -289,9 +225,21 @@
       "date": "2025-11-28",
       "time": "02:30 PM",
       "category": "Director/Board",
-      "url": "https://www.investegate.co.uk",
+      "url": "https://www.investegate.co.uk/announcement/rns/ferrexpo--fxpo/director-pdmr-shareholding/8922638",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
+      "correctionType": "Correction",
+      "correctionDetail": {
+        "summary": "Director/PDMR Shareholding  Ferrexpo PLC 10 June 2025   dIRECTOR/PDMR SHAREHOLDING Notification pursuant to the UK Market Abuse Regulation The Company notifies that the following PDMR's accepted an award granting a conditional interest in Ordinary Shares pursuant to awards approved by the Remuneration Committee of the Company in March 2025 and May 2024 under the Ferrexpo Long Term Incentive Plan.",
+        "bodyExcerpt": "Director/PDMR Shareholding\n\n \n\n Ferrexpo PLC 10 June 2025  \n\nFERREXPO PLC\ndIRECTOR/PDMR SHAREHOLDING\nNotification pursuant to the UK Market Abuse Regulation\nThe Company notifies that the following PDMR's accepted an award granting a conditional interest in Ordinary Shares pursuant to awards approved by the Remuneration Committee of the Company in March 2025 and May 2024 under the Ferrexpo Long Term Incentive Plan.\nDetails of the transaction as required by the UK version the EU Market Abuse Regulation (2014/596/EU) which is part of the UK law by virtue of the European Union (Withdrawal) Act 2018 are set out below.\n \n\n1.\n\nDetails of the person discharging managerial responsibilities/ person closely associated\n\na)\n\nName\n\nNikolay Kladiev\n\n2.\n\nReason for the notification\n\na)\n\nPosition/status\n\nDirector\n\nb)\n\nInitial notification/ Amendment\n\nThis is an initial notification\n\n3.\n\nDetails of the issuer, emission allowance market participant, auction platform, auctioneer or auction monitor\n\na)\n\nNa",
+        "fetchedAt": "2026-02-16T08:40:27.645Z",
+        "isVerifiedCorrection": true
+      },
+      "auditFirm": {
+        "auditFirm": "BDO LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/05432915",
+        "companyNumber": "05432915",
+        "lookupDate": "2026-02-18T10:26:29.132Z"
+      }
     },
     {
       "id": "hist018",
@@ -301,9 +249,22 @@
       "date": "2025-11-20",
       "time": "09:00 AM",
       "category": "Share Capital",
-      "url": "https://www.investegate.co.uk",
+      "url": "https://www.investegate.co.uk/announcement/prn/artemis-uk-future-leaders-plc--afl/holding-s-in-company/9436139",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
+      "correctionType": "Correction",
+      "correctionDetail": {
+        "summary": "1607 Capital Partners, LLC has reduced its holding in ARTEMIS UK FUTURE LEADERS PLC, with its voting rights falling from 10.95% to 9.93% as of February 13, 2026. This change represents a total of 2,948,472 voting rights, acquired indirectly, and the notification was made on February 17, 2026. The company does not hold any voting rights through financial instruments.",
+        "bodyExcerpt": "Holding(s) in Company\n\n \n \n Summary by AI BETAClose X\n \n \n 1607 Capital Partners, LLC has reduced its holding in ARTEMIS UK FUTURE LEADERS PLC, with its voting rights falling from 10.95% to 9.93% as of February 13, 2026. This change represents a total of 2,948,472 voting rights, acquired indirectly, and the notification was made on February 17, 2026. The company does not hold any voting rights through financial instruments.\n Disclaimer*\n \n \n \n\n \n \n \n \n \n \n \n \n TR-1: Standard form for notification of major holdings \n \n \n \n 1. Issuer Details \n \n \n \n \n ISIN \n \n \n \n GB00B1FL3C76 \n \n \n \n Issuer Name \n \n \n \n ARTEMIS UK FUTURE LEADERS PLC \n \n \n \n UK or Non-UK Issuer \n \n \n \n UK \n \n \n \n 2. Reason for Notification \n \n \n \n An acquisition or disposal of voting rights \n \n \n \n 3. Details of person subject to the notification obligation \n \n \n \n \n Name \n \n \n \n 1607 Capital Partners, LLC \n \n \n \n City of registered office (if applicable) \n \n \n \n Richmond \n \n \n \n Country of registered office (if applicab",
+        "errorType": "Numerical Error",
+        "isVerifiedCorrection": false,
+        "fetchedAt": "2026-02-18T10:06:12.003Z"
+      },
+      "auditFirm": {
+        "auditFirm": "KPMG LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/04343841",
+        "companyNumber": "04343841",
+        "lookupDate": "2026-02-18T10:26:29.134Z"
+      }
     },
     {
       "id": "hist013",
@@ -313,11 +274,23 @@
       "date": "2025-11-15",
       "time": "07:00 AM",
       "category": "Trading Update",
-      "url": "https://www.investegate.co.uk",
+      "url": "https://www.investegate.co.uk/announcement/gnw/kenmare-resources-cdi---kmr/q4-2025-production-report-and-2026-guidance/9370778",
       "source": "Historical (RNS)",
-      "correctionType": "Correction"
+      "correctionType": "Correction",
+      "correctionDetail": {
+        "summary": "Kenmare Resources plc reported a challenging 2025 with a 15% year-on-year decrease in Heavy Mineral Concentrate production to 1,233,300 tonnes, impacting finished product shipments which fell 13% to 947,900 tonnes. The company expects to recognise an impairment charge not exceeding $300 million for 2025 due to uncertain market conditions and reduced pricing assumptions, a non-cash item. For 2026, Kenmare is shifting focus to value over volume, targeting shipments of over 1.1 million tonnes, an increase of over 15%, by drawing down existing product inventories, with expected total cash operating costs between $215 million and $225 million. Net debt increased to $158.8 million at year-end 2025, primarily due to capital expenditure on the WCP A upgrade project, which is expected to see significantly reduced capital expenditure of approximately $30 million in 2026.",
+        "bodyExcerpt": "Q4 2025 Production Report and 2026 Guidance\n\n \n \n Summary by AI BETAClose X\n \n \n Kenmare Resources plc reported a challenging 2025 with a 15% year-on-year decrease in Heavy Mineral Concentrate production to 1,233,300 tonnes, impacting finished product shipments which fell 13% to 947,900 tonnes. The company expects to recognise an impairment charge not exceeding $300 million for 2025 due to uncertain market conditions and reduced pricing assumptions, a non-cash item. For 2026, Kenmare is shifting focus to value over volume, targeting shipments of over 1.1 million tonnes, an increase of over 15%, by drawing down existing product inventories, with expected total cash operating costs between $215 million and $225 million. Net debt increased to $158.8 million at year-end 2025, primarily due to capital expenditure on the WCP A upgrade project, which is expected to see significantly reduced capital expenditure of approximately $30 million in 2026.\n Disclaimer*\n \n \n \n\n \n \n\n Q4 2025 Production ",
+        "fetchedAt": "2026-02-16T08:40:28.788Z",
+        "isVerifiedCorrection": true
+      },
+      "auditFirm": {
+        "auditFirm": "Deloitte LLP",
+        "companiesHouseUrl": "https://find-and-update.company-information.service.gov.uk/company/BR016808",
+        "companyNumber": "BR016808",
+        "lookupDate": "2026-02-18T10:26:29.137Z"
+      }
     }
   ],
-  "lastScrapedAt": "2026-02-16T08:25:56.123Z",
-  "totalScrapeRuns": 9
+  "lastScrapedAt": "2026-02-18T10:41:49.834Z",
+  "totalScrapeRuns": 16
 }

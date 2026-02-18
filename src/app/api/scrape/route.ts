@@ -1,6 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { scrapeLatest, getStoredResults, fetchDetailsForStored } from "@/lib/scraper";
-import { LeadCompany, DashboardStats, RnsAnnouncement } from "@/lib/types";
+import {
+  scrapeLatest,
+  getStoredResults,
+  fetchDetailsForStored,
+  lookupAuditFirmsForStored,
+} from "@/lib/scraper";
+import {
+  LeadCompany,
+  DashboardStats,
+  AuditFirmSummary,
+  RnsAnnouncement,
+} from "@/lib/types";
 
 function buildLeadList(announcements: RnsAnnouncement[]): LeadCompany[] {
   const companyMap = new Map<string, LeadCompany>();
@@ -15,6 +25,7 @@ function buildLeadList(announcements: RnsAnnouncement[]): LeadCompany[] {
         corrections: [],
         lastCorrectionDate: a.date,
         correctionTypes: [],
+        auditFirm: a.auditFirm,
       });
     }
 
@@ -29,6 +40,11 @@ function buildLeadList(announcements: RnsAnnouncement[]): LeadCompany[] {
     if (!lead.correctionTypes.includes(a.correctionType)) {
       lead.correctionTypes.push(a.correctionType);
     }
+
+    // Update audit firm if available
+    if (a.auditFirm && !lead.auditFirm) {
+      lead.auditFirm = a.auditFirm;
+    }
   }
 
   return Array.from(companyMap.values()).sort(
@@ -36,20 +52,80 @@ function buildLeadList(announcements: RnsAnnouncement[]): LeadCompany[] {
   );
 }
 
+function buildAuditFirmSummary(leads: LeadCompany[]): AuditFirmSummary[] {
+  const firmMap = new Map<string, AuditFirmSummary>();
+
+  for (const lead of leads) {
+    const firmName = lead.auditFirm?.auditFirm || "Unknown";
+    if (!firmMap.has(firmName)) {
+      firmMap.set(firmName, {
+        auditFirm: firmName,
+        correctionCount: 0,
+        clientCount: 0,
+        clients: [],
+      });
+    }
+    const summary = firmMap.get(firmName)!;
+    summary.correctionCount += lead.correctionCount;
+    summary.clientCount++;
+    summary.clients.push(lead);
+  }
+
+  return Array.from(firmMap.values()).sort(
+    (a, b) => b.correctionCount - a.correctionCount
+  );
+}
+
 function buildStats(
   announcements: RnsAnnouncement[],
-  leads: LeadCompany[]
+  leads: LeadCompany[],
+  auditFirms: AuditFirmSummary[]
 ): DashboardStats {
   const today = new Date().toISOString().split("T")[0];
   const todayCorrections = announcements.filter(
     (a) => a.date === today
   ).length;
 
+  const knownFirms = auditFirms.filter((f) => f.auditFirm !== "Unknown");
+
   return {
     totalCorrections: announcements.length,
     uniqueCompanies: leads.length,
     todayCorrections,
     mostFrequentOffender: leads.length > 0 ? leads[0].company : "N/A",
+    auditFirmCount: knownFirms.length,
+    topAuditFirm:
+      knownFirms.length > 0
+        ? `${knownFirms[0].auditFirm} (${knownFirms[0].correctionCount})`
+        : "N/A",
+  };
+}
+
+function buildResponse(result: {
+  announcements: RnsAnnouncement[];
+  totalScraped: number;
+  matchesFound: number;
+  scrapedAt: string;
+  source: string;
+}) {
+  const leads = buildLeadList(result.announcements);
+  const auditFirms = buildAuditFirmSummary(leads);
+  const stats = buildStats(result.announcements, leads, auditFirms);
+
+  return {
+    success: true,
+    data: {
+      announcements: result.announcements,
+      leads,
+      auditFirms,
+      stats,
+      meta: {
+        totalScraped: result.totalScraped,
+        matchesFound: result.matchesFound,
+        scrapedAt: result.scrapedAt,
+        source: result.source,
+      },
+    },
   };
 }
 
@@ -58,26 +134,24 @@ export async function GET(request: NextRequest) {
   const action = searchParams.get("action") || "scrape";
 
   try {
-    // action=fetch-details fetches announcement details for stored items missing them
     if (action === "fetch-details") {
       const fetched = await fetchDetailsForStored();
       const result = await getStoredResults();
-      const leads = buildLeadList(result.announcements);
-      const stats = buildStats(result.announcements, leads);
-      return NextResponse.json({
-        success: true,
-        data: {
-          announcements: result.announcements,
-          leads,
-          stats,
-          meta: {
-            totalScraped: 0,
-            matchesFound: result.matchesFound,
-            scrapedAt: result.scrapedAt,
-            source: `Fetched details for ${fetched} announcements`,
-          },
-        },
+      const resp = buildResponse({
+        ...result,
+        source: `Fetched details for ${fetched} announcements`,
       });
+      return NextResponse.json(resp);
+    }
+
+    if (action === "lookup-auditors") {
+      const looked = await lookupAuditFirmsForStored();
+      const result = await getStoredResults();
+      const resp = buildResponse({
+        ...result,
+        source: `Looked up audit firms for ${looked} companies`,
+      });
+      return NextResponse.json(resp);
     }
 
     // action=stored returns cached results without scraping
@@ -87,30 +161,26 @@ export async function GET(request: NextRequest) {
         ? await getStoredResults()
         : await scrapeLatest();
 
-    const leads = buildLeadList(result.announcements);
-    const stats = buildStats(result.announcements, leads);
-
-    return NextResponse.json({
-      success: true,
-      data: {
-        announcements: result.announcements,
-        leads,
-        stats,
-        meta: {
-          totalScraped: result.totalScraped,
-          matchesFound: result.matchesFound,
-          scrapedAt: result.scrapedAt,
-          source: result.source,
-        },
-      },
-    });
+    return NextResponse.json(buildResponse(result));
   } catch (error) {
-    console.error("Scrape error:", error);
+    const message = error instanceof Error ? error.message : "Unknown error";
+    console.error("Scrape error:", message, error);
+    // Return stored data on error instead of failing completely
+    try {
+      const stored = await getStoredResults();
+      if (stored.announcements.length > 0) {
+        const resp = buildResponse({
+          ...stored,
+          source: `Stored (scrape had error: ${message})`,
+        });
+        return NextResponse.json(resp);
+      }
+    } catch {}
+
     return NextResponse.json(
       {
         success: false,
-        error: "Failed to scrape RNS announcements",
-        details: error instanceof Error ? error.message : "Unknown error",
+        error: message,
       },
       { status: 500 }
     );

@@ -9,19 +9,23 @@ import {
   TrendingUp,
   Calendar,
   ExternalLink,
-  Filter,
   Download,
   ChevronDown,
   ChevronUp,
   Clock,
   FileWarning,
   Target,
+  Shield,
+  Star,
+  BarChart3,
+  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type {
   RnsAnnouncement,
   LeadCompany,
   DashboardStats,
+  AuditFirmSummary,
 } from "@/lib/types";
 
 interface ScrapeResponse {
@@ -29,6 +33,7 @@ interface ScrapeResponse {
   data?: {
     announcements: RnsAnnouncement[];
     leads: LeadCompany[];
+    auditFirms: AuditFirmSummary[];
     stats: DashboardStats;
     meta: {
       totalScraped: number;
@@ -40,9 +45,8 @@ interface ScrapeResponse {
   error?: string;
 }
 
-type CorrectionFilter = "all" | "Correction" | "Replacement" | "Amendment";
 type SortField = "correctionCount" | "lastCorrectionDate" | "company";
-type TabView = "leads" | "announcements";
+type TabView = "leads" | "announcements" | "auditFirms";
 
 export default function Dashboard() {
   const [data, setData] = useState<ScrapeResponse["data"] | null>(null);
@@ -50,12 +54,14 @@ export default function Dashboard() {
   const [loadingStored, setLoadingStored] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [correctionFilter, setCorrectionFilter] =
-    useState<CorrectionFilter>("all");
+  const [auditFirmFilter, setAuditFirmFilter] = useState<string>("all");
   const [sortField, setSortField] = useState<SortField>("correctionCount");
   const [sortAsc, setSortAsc] = useState(false);
   const [expandedLead, setExpandedLead] = useState<string | null>(null);
+  const [expandedFirm, setExpandedFirm] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabView>("leads");
+  const [fetchingDetails, setFetchingDetails] = useState(false);
+  const [lookingUpAuditors, setLookingUpAuditors] = useState(false);
 
   // Load stored results on mount
   const loadStored = useCallback(async () => {
@@ -73,25 +79,19 @@ export default function Dashboard() {
   const handleScrape = useCallback(async () => {
     setLoading(true);
     setError(null);
-
     try {
       const res = await fetch("/api/scrape?action=scrape");
       const json: ScrapeResponse = await res.json();
-
       if (!json.success) {
-        setError(json.error || "Scrape failed");
-        return;
+        setError(json.error || "Scrape encountered an issue");
       }
-
-      setData(json.data!);
+      if (json.data) setData(json.data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Network error");
     } finally {
       setLoading(false);
     }
   }, []);
-
-  const [fetchingDetails, setFetchingDetails] = useState(false);
 
   const handleFetchDetails = useCallback(async () => {
     setFetchingDetails(true);
@@ -101,9 +101,8 @@ export default function Dashboard() {
       const json: ScrapeResponse = await res.json();
       if (!json.success) {
         setError(json.error || "Failed to fetch details");
-        return;
       }
-      setData(json.data!);
+      if (json.data) setData(json.data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Network error");
     } finally {
@@ -111,18 +110,38 @@ export default function Dashboard() {
     }
   }, []);
 
+  const handleLookupAuditors = useCallback(async () => {
+    setLookingUpAuditors(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/scrape?action=lookup-auditors");
+      const json: ScrapeResponse = await res.json();
+      if (!json.success) {
+        setError(json.error || "Failed to lookup auditors");
+      }
+      if (json.data) setData(json.data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Network error");
+    } finally {
+      setLookingUpAuditors(false);
+    }
+  }, []);
+
+  const anyLoading = loading || fetchingDetails || lookingUpAuditors;
+
   const filteredLeads = data?.leads
     ?.filter((lead) => {
       const matchesSearch =
         !searchQuery ||
         lead.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        lead.ticker.toLowerCase().includes(searchQuery.toLowerCase());
+        lead.ticker.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (lead.auditFirm?.auditFirm || "").toLowerCase().includes(searchQuery.toLowerCase());
 
-      const matchesFilter =
-        correctionFilter === "all" ||
-        lead.correctionTypes.includes(correctionFilter);
+      const matchesFirm =
+        auditFirmFilter === "all" ||
+        (lead.auditFirm?.auditFirm || "Unknown") === auditFirmFilter;
 
-      return matchesSearch && matchesFilter;
+      return matchesSearch && matchesFirm;
     })
     .sort((a, b) => {
       let cmp = 0;
@@ -149,10 +168,11 @@ export default function Dashboard() {
       a.headline.toLowerCase().includes(searchQuery.toLowerCase()) ||
       a.ticker.toLowerCase().includes(searchQuery.toLowerCase());
 
-    const matchesFilter =
-      correctionFilter === "all" || a.correctionType === correctionFilter;
+    const matchesFirm =
+      auditFirmFilter === "all" ||
+      (a.auditFirm?.auditFirm || "Unknown") === auditFirmFilter;
 
-    return matchesSearch && matchesFilter;
+    return matchesSearch && matchesFirm;
   });
 
   const handleSort = (field: SortField) => {
@@ -170,24 +190,89 @@ export default function Dashboard() {
     const headers = [
       "Company",
       "Ticker",
-      "Correction Count",
-      "Last Correction",
-      "Correction Types",
+      "Audit Firm",
+      "Correction Date",
+      "Original Filing Date",
+      "Type of Error",
+      "Companies House Link",
+      "Headline",
+      "Verified",
+      "RNS URL",
     ];
-    const rows = filteredLeads.map((lead) => [
-      `"${lead.company}"`,
-      lead.ticker,
-      lead.correctionCount,
-      lead.lastCorrectionDate,
-      `"${lead.correctionTypes.join(", ")}"`,
-    ]);
+
+    const rows: string[][] = [];
+    for (const lead of filteredLeads) {
+      for (const c of lead.corrections) {
+        rows.push([
+          `"${c.company}"`,
+          c.ticker,
+          `"${c.auditFirm?.auditFirm || "Unknown"}"`,
+          c.date,
+          c.correctionDetail?.originalFilingDate || "",
+          `"${c.correctionDetail?.errorType || "General Correction"}"`,
+          c.auditFirm?.companiesHouseUrl || "",
+          `"${c.headline.replace(/"/g, '""')}"`,
+          c.correctionDetail?.isVerifiedCorrection ? "Yes" : "Pending",
+          c.url,
+        ]);
+      }
+    }
 
     const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
+    const bom = "\uFEFF";
+    const blob = new Blob([bom + csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `rns-leads-${new Date().toISOString().split("T")[0]}.csv`;
+    a.download = `rns-corrections-${auditFirmFilter !== "all" ? auditFirmFilter.replace(/\s+/g, "-") + "-" : ""}${new Date().toISOString().split("T")[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const exportFirmReport = (firmName: string) => {
+    const firmLeads = data?.leads?.filter(
+      (l) => (l.auditFirm?.auditFirm || "Unknown") === firmName
+    );
+    if (!firmLeads?.length) return;
+
+    const headers = [
+      "Company",
+      "Ticker",
+      "Audit Firm",
+      "Correction Date",
+      "Original Filing Date",
+      "Type of Error",
+      "Companies House Link",
+      "Headline",
+      "Verified",
+      "RNS URL",
+    ];
+
+    const rows: string[][] = [];
+    for (const lead of firmLeads) {
+      for (const c of lead.corrections) {
+        rows.push([
+          `"${c.company}"`,
+          c.ticker,
+          `"${firmName}"`,
+          c.date,
+          c.correctionDetail?.originalFilingDate || "",
+          `"${c.correctionDetail?.errorType || "General Correction"}"`,
+          c.auditFirm?.companiesHouseUrl || "",
+          `"${c.headline.replace(/"/g, '""')}"`,
+          c.correctionDetail?.isVerifiedCorrection ? "Yes" : "Pending",
+          c.url,
+        ]);
+      }
+    }
+
+    const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const bom = "\uFEFF";
+    const blob = new Blob([bom + csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `shame-report-${firmName.replace(/\s+/g, "-")}-${new Date().toISOString().split("T")[0]}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -201,6 +286,10 @@ export default function Dashboard() {
       <ChevronDown className="h-3 w-3" />
     );
   };
+
+  const uniqueAuditFirms = data?.auditFirms
+    ?.filter((f) => f.auditFirm !== "Unknown")
+    .map((f) => f.auditFirm) || [];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
@@ -217,7 +306,7 @@ export default function Dashboard() {
                   RNS Correction Scraper
                 </h1>
                 <p className="text-sm text-slate-500">
-                  Compliance lead generator from regulatory filing errors
+                  Verified corrections with audit firm cross-reference
                 </p>
               </div>
             </div>
@@ -239,17 +328,17 @@ export default function Dashboard() {
           <div className="flex flex-col sm:flex-row gap-4 items-end">
             <div className="flex-1">
               <p className="text-sm text-slate-600">
-                Scrapes the latest RNS announcements from Investegate and adds any new corrections to your lead database. Each scrape accumulates results — your list grows over time.
+                Scrapes verified RNS corrections from Investegate, cross-references audit firms via Companies House, and generates per-firm shame reports for sales outreach.
               </p>
             </div>
 
-            <div className="flex gap-2">
+            <div className="flex gap-2 flex-wrap justify-end">
               <button
                 onClick={handleScrape}
-                disabled={loading || fetchingDetails}
+                disabled={anyLoading}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all",
-                  loading
+                  "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all",
+                  anyLoading
                     ? "bg-blue-400 cursor-not-allowed"
                     : "bg-blue-600 hover:bg-blue-700 active:bg-blue-800"
                 )}
@@ -261,10 +350,10 @@ export default function Dashboard() {
               </button>
               <button
                 onClick={handleFetchDetails}
-                disabled={loading || fetchingDetails}
+                disabled={anyLoading}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-semibold shadow-sm transition-all border",
-                  fetchingDetails
+                  "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold shadow-sm transition-all border",
+                  anyLoading
                     ? "bg-slate-100 text-slate-400 cursor-not-allowed"
                     : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 active:bg-slate-100"
                 )}
@@ -274,53 +363,53 @@ export default function Dashboard() {
                 />
                 {fetchingDetails ? "Fetching..." : "Fetch Details"}
               </button>
+              <button
+                onClick={handleLookupAuditors}
+                disabled={anyLoading}
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold shadow-sm transition-all border",
+                  anyLoading
+                    ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+                    : "bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50 active:bg-emerald-100"
+                )}
+              >
+                <Shield
+                  className={cn("h-4 w-4", lookingUpAuditors && "animate-pulse")}
+                />
+                {lookingUpAuditors ? "Looking up..." : "Lookup Auditors"}
+              </button>
             </div>
           </div>
         </div>
 
         {/* Error */}
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center gap-3">
-            <AlertTriangle className="h-5 w-5 text-red-500 flex-shrink-0" />
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6 flex items-center gap-3">
+            <AlertTriangle className="h-5 w-5 text-amber-500 flex-shrink-0" />
             <div>
-              <p className="text-sm font-medium text-red-800">Scrape Failed</p>
-              <p className="text-sm text-red-600">{error}</p>
+              <p className="text-sm font-medium text-amber-800">Notice</p>
+              <p className="text-sm text-amber-600">{error}</p>
             </div>
           </div>
         )}
 
         {/* Empty state */}
-        {!data && !loading && !error && (
+        {!data && !loading && !loadingStored && !error && (
           <div className="bg-white rounded-xl shadow-sm border p-16 text-center">
             <Target className="h-12 w-12 text-slate-300 mx-auto mb-4" />
             <h2 className="text-lg font-semibold text-slate-700 mb-2">
               Ready to Scrape
             </h2>
             <p className="text-sm text-slate-500 max-w-md mx-auto mb-6">
-              Click &quot;Scrape RNS&quot; to fetch announcements from
-              Investegate and the London Stock Exchange. The tool will filter for
-              corrections, replacements, and amendments to build your lead list.
+              Click &quot;Scrape RNS&quot; to fetch verified corrections from
+              Investegate. Only genuine published corrections are captured — no replacements or amendments.
             </p>
-            <div className="flex justify-center gap-6 text-xs text-slate-400">
-              <span className="flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-amber-400" />
-                Corrections
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-blue-400" />
-                Replacements
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-purple-400" />
-                Amendments
-              </span>
-            </div>
           </div>
         )}
 
         {/* Stats */}
         {data?.stats && (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div className="grid grid-cols-2 lg:grid-cols-6 gap-4 mb-6">
             <StatCard
               icon={<AlertTriangle className="h-5 w-5 text-amber-500" />}
               label="Total Corrections"
@@ -346,6 +435,19 @@ export default function Dashboard() {
               bg="bg-red-50"
               isText
             />
+            <StatCard
+              icon={<Shield className="h-5 w-5 text-emerald-500" />}
+              label="Audit Firms"
+              value={data.stats.auditFirmCount}
+              bg="bg-emerald-50"
+            />
+            <StatCard
+              icon={<BarChart3 className="h-5 w-5 text-purple-500" />}
+              label="Top Audit Firm"
+              value={data.stats.topAuditFirm}
+              bg="bg-purple-50"
+              isText
+            />
           </div>
         )}
 
@@ -359,32 +461,28 @@ export default function Dashboard() {
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                     <input
                       type="text"
-                      placeholder="Search company, ticker, or headline..."
+                      placeholder="Search company, ticker, audit firm..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full sm:w-80 rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full sm:w-72 rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     />
                   </div>
 
-                  <div className="flex items-center gap-1.5">
-                    <Filter className="h-4 w-4 text-slate-400" />
-                    {(
-                      ["all", "Correction", "Replacement", "Amendment"] as const
-                    ).map((f) => (
-                      <button
-                        key={f}
-                        onClick={() => setCorrectionFilter(f)}
-                        className={cn(
-                          "px-3 py-1.5 rounded-md text-xs font-medium transition-colors",
-                          correctionFilter === f
-                            ? "bg-blue-100 text-blue-700"
-                            : "text-slate-500 hover:bg-slate-100"
-                        )}
-                      >
-                        {f === "all" ? "All" : f}
-                      </button>
-                    ))}
-                  </div>
+                  {uniqueAuditFirms.length > 0 && (
+                    <select
+                      value={auditFirmFilter}
+                      onChange={(e) => setAuditFirmFilter(e.target.value)}
+                      className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="all">All Audit Firms</option>
+                      {uniqueAuditFirms.map((f) => (
+                        <option key={f} value={f}>
+                          {f}
+                        </option>
+                      ))}
+                      <option value="Unknown">Unknown</option>
+                    </select>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -398,7 +496,7 @@ export default function Dashboard() {
                           : "text-slate-500"
                       )}
                     >
-                      Lead List ({filteredLeads?.length || 0})
+                      Leads ({filteredLeads?.length || 0})
                     </button>
                     <button
                       onClick={() => setActiveTab("announcements")}
@@ -409,7 +507,21 @@ export default function Dashboard() {
                           : "text-slate-500"
                       )}
                     >
-                      All Matches ({filteredAnnouncements?.length || 0})
+                      Corrections ({filteredAnnouncements?.length || 0})
+                    </button>
+                    <button
+                      onClick={() => setActiveTab("auditFirms")}
+                      className={cn(
+                        "px-3 py-1.5 rounded-md text-xs font-medium transition-colors",
+                        activeTab === "auditFirms"
+                          ? "bg-white shadow-sm text-slate-900"
+                          : "text-slate-500"
+                      )}
+                    >
+                      <span className="flex items-center gap-1">
+                        <Shield className="h-3 w-3" />
+                        Audit Firms ({data.auditFirms?.filter(f => f.auditFirm !== "Unknown").length || 0})
+                      </span>
                     </button>
                   </div>
 
@@ -441,6 +553,9 @@ export default function Dashboard() {
                       <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                         Ticker
                       </th>
+                      <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                        Audit Firm
+                      </th>
                       <th
                         className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider cursor-pointer hover:text-slate-700"
                         onClick={() => handleSort("correctionCount")}
@@ -448,9 +563,6 @@ export default function Dashboard() {
                         <span className="flex items-center gap-1">
                           Corrections <SortIcon field="correctionCount" />
                         </span>
-                      </th>
-                      <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                        Types
                       </th>
                       <th
                         className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider cursor-pointer hover:text-slate-700"
@@ -510,10 +622,10 @@ export default function Dashboard() {
                         Headline
                       </th>
                       <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                        Type
+                        Error Type
                       </th>
                       <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                        Category
+                        Verified
                       </th>
                       <th className="px-4 py-3" />
                     </tr>
@@ -522,7 +634,10 @@ export default function Dashboard() {
                     {filteredAnnouncements?.map((a) => (
                       <tr
                         key={a.id}
-                        className="hover:bg-slate-50/50 transition-colors"
+                        className={cn(
+                          "hover:bg-slate-50/50 transition-colors",
+                          a.isCaseStudy && "bg-yellow-50/50 border-l-4 border-l-yellow-400"
+                        )}
                       >
                         <td className="px-4 py-3 text-sm text-slate-600 whitespace-nowrap">
                           <div>{a.date}</div>
@@ -533,8 +648,13 @@ export default function Dashboard() {
                           )}
                         </td>
                         <td className="px-4 py-3">
-                          <div className="text-sm font-medium text-slate-900">
-                            {a.company}
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-sm font-medium text-slate-900">
+                              {a.company}
+                            </span>
+                            {a.isCaseStudy && (
+                              <Star className="h-3.5 w-3.5 text-yellow-500 fill-yellow-500" />
+                            )}
                           </div>
                           {a.ticker && (
                             <div className="text-xs text-slate-400">
@@ -545,11 +665,21 @@ export default function Dashboard() {
                         <td className="px-4 py-3 text-sm text-slate-700 max-w-md truncate">
                           {a.headline}
                         </td>
-                        <td className="px-4 py-3">
-                          <CorrectionBadge type={a.correctionType} />
-                        </td>
                         <td className="px-4 py-3 text-xs text-slate-500">
-                          {a.category}
+                          {a.correctionDetail?.errorType || a.category}
+                        </td>
+                        <td className="px-4 py-3">
+                          {a.correctionDetail?.isVerifiedCorrection ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                              <Shield className="h-3 w-3" /> Verified
+                            </span>
+                          ) : a.correctionDetail ? (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">
+                              Unverified
+                            </span>
+                          ) : (
+                            <span className="text-xs text-slate-400">Pending</span>
+                          )}
                         </td>
                         <td className="px-4 py-3">
                           {a.url && (
@@ -571,7 +701,7 @@ export default function Dashboard() {
                           colSpan={6}
                           className="px-4 py-12 text-center text-sm text-slate-400"
                         >
-                          No announcements match your filters
+                          No corrections match your filters
                         </td>
                       </tr>
                     )}
@@ -580,12 +710,132 @@ export default function Dashboard() {
               </div>
             )}
 
+            {/* Audit Firms View */}
+            {activeTab === "auditFirms" && (
+              <div className="space-y-4">
+                {data.auditFirms
+                  ?.filter((f) => f.auditFirm !== "Unknown")
+                  .map((firm) => (
+                    <div
+                      key={firm.auditFirm}
+                      className="bg-white rounded-xl shadow-sm border overflow-hidden"
+                    >
+                      <div
+                        className="flex items-center justify-between px-6 py-4 cursor-pointer hover:bg-slate-50/50 transition-colors"
+                        onClick={() =>
+                          setExpandedFirm(
+                            expandedFirm === firm.auditFirm
+                              ? null
+                              : firm.auditFirm
+                          )
+                        }
+                      >
+                        <div className="flex items-center gap-4">
+                          <div className="h-10 w-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+                            <Shield className="h-5 w-5 text-emerald-600" />
+                          </div>
+                          <div>
+                            <h3 className="text-sm font-bold text-slate-900">
+                              {firm.auditFirm}
+                            </h3>
+                            <p className="text-xs text-slate-500">
+                              {firm.clientCount} client{firm.clientCount !== 1 ? "s" : ""} with corrections
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-4">
+                          <div className="text-right">
+                            <p className="text-2xl font-bold text-red-600">
+                              {firm.correctionCount}
+                            </p>
+                            <p className="text-xs text-slate-500">corrections</p>
+                          </div>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              exportFirmReport(firm.auditFirm);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 text-xs font-medium text-red-600 hover:bg-red-50 transition-colors"
+                          >
+                            <Download className="h-3.5 w-3.5" />
+                            Shame Report
+                          </button>
+                          {expandedFirm === firm.auditFirm ? (
+                            <ChevronUp className="h-4 w-4 text-slate-400" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4 text-slate-400" />
+                          )}
+                        </div>
+                      </div>
+                      {expandedFirm === firm.auditFirm && (
+                        <div className="border-t px-6 py-4">
+                          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">
+                            Clients with RNS Corrections
+                          </p>
+                          <div className="space-y-2">
+                            {firm.clients.map((client) => (
+                              <div
+                                key={client.company}
+                                className="flex items-center justify-between bg-slate-50 rounded-lg px-4 py-2.5"
+                              >
+                                <div className="flex items-center gap-3">
+                                  <span className="inline-flex items-center justify-center h-6 w-6 rounded-full bg-red-100 text-red-700 text-xs font-bold">
+                                    {client.correctionCount}
+                                  </span>
+                                  <div>
+                                    <span className="text-sm font-medium text-slate-900">
+                                      {client.company}
+                                    </span>
+                                    {client.ticker && (
+                                      <span className="ml-2 text-xs text-slate-400 font-mono">
+                                        {client.ticker}
+                                      </span>
+                                    )}
+                                  </div>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                  <span className="text-xs text-slate-500">
+                                    Last: {client.lastCorrectionDate}
+                                  </span>
+                                  {client.auditFirm?.companiesHouseUrl && (
+                                    <a
+                                      href={client.auditFirm.companiesHouseUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-blue-500 hover:text-blue-700"
+                                    >
+                                      <ExternalLink className="h-3.5 w-3.5" />
+                                    </a>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="mt-4 p-3 bg-blue-50 rounded-lg">
+                            <p className="text-xs text-blue-700">
+                              <strong>Sales pitch:</strong> &quot;{firm.correctionCount} of your clients had to resubmit RNS filings — our Vocalyse doc comparison tool catches these errors before they go live.&quot;
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                {(!data.auditFirms || data.auditFirms.filter(f => f.auditFirm !== "Unknown").length === 0) && (
+                  <div className="bg-white rounded-xl shadow-sm border p-12 text-center">
+                    <Users className="h-10 w-10 text-slate-300 mx-auto mb-3" />
+                    <p className="text-sm text-slate-500">
+                      No audit firms found yet. Click &quot;Lookup Auditors&quot; to cross-reference via Companies House.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Scrape metadata */}
             {data.meta && (
               <div className="mt-4 text-center text-xs text-slate-400">
-                Scraped {data.meta.totalScraped.toLocaleString()} announcements
-                from {data.meta.source} &middot; {data.meta.matchesFound}{" "}
-                corrections found
+                {data.meta.source} &middot; {data.meta.matchesFound}{" "}
+                verified corrections
               </div>
             )}
           </>
@@ -614,12 +864,12 @@ function StatCard({
         <div className={cn("h-10 w-10 rounded-lg flex items-center justify-center", bg)}>
           {icon}
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="text-xs text-slate-500">{label}</p>
           <p
             className={cn(
-              "font-bold text-slate-900",
-              isText ? "text-sm" : "text-2xl"
+              "font-bold text-slate-900 truncate",
+              isText ? "text-xs" : "text-xl"
             )}
           >
             {typeof value === "number" ? value.toLocaleString() : value}
@@ -627,29 +877,6 @@ function StatCard({
         </div>
       </div>
     </div>
-  );
-}
-
-function CorrectionBadge({
-  type,
-}: {
-  type: "Correction" | "Replacement" | "Amendment";
-}) {
-  const styles = {
-    Correction: "bg-amber-100 text-amber-700",
-    Replacement: "bg-blue-100 text-blue-700",
-    Amendment: "bg-purple-100 text-purple-700",
-  };
-
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium",
-        styles[type]
-      )}
-    >
-      {type}
-    </span>
   );
 }
 
@@ -662,34 +889,49 @@ function LeadRow({
   expanded: boolean;
   onToggle: () => void;
 }) {
+  const isCaseStudy = lead.corrections.some((c) => c.isCaseStudy);
+
   return (
     <>
       <tr
-        className="hover:bg-slate-50/50 transition-colors cursor-pointer"
+        className={cn(
+          "hover:bg-slate-50/50 transition-colors cursor-pointer",
+          isCaseStudy && "bg-yellow-50/30 border-l-4 border-l-yellow-400"
+        )}
         onClick={onToggle}
       >
         <td className="px-4 py-3">
-          <div className="text-sm font-medium text-slate-900">
-            {lead.company}
+          <div className="flex items-center gap-1.5">
+            <span className="text-sm font-medium text-slate-900">
+              {lead.company}
+            </span>
+            {isCaseStudy && (
+              <Star className="h-3.5 w-3.5 text-yellow-500 fill-yellow-500" />
+            )}
           </div>
         </td>
         <td className="px-4 py-3 text-sm text-slate-500 font-mono">
-          {lead.ticker || "—"}
+          {lead.ticker || "\u2014"}
+        </td>
+        <td className="px-4 py-3">
+          {lead.auditFirm ? (
+            <a
+              href={lead.auditFirm.companiesHouseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-medium hover:bg-emerald-100 transition-colors"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {lead.auditFirm.auditFirm}
+            </a>
+          ) : (
+            <span className="text-xs text-slate-400">\u2014</span>
+          )}
         </td>
         <td className="px-4 py-3">
           <span className="inline-flex items-center justify-center h-7 w-7 rounded-full bg-red-100 text-red-700 text-sm font-bold">
             {lead.correctionCount}
           </span>
-        </td>
-        <td className="px-4 py-3">
-          <div className="flex gap-1 flex-wrap">
-            {lead.correctionTypes.map((t) => (
-              <CorrectionBadge
-                key={t}
-                type={t as "Correction" | "Replacement" | "Amendment"}
-              />
-            ))}
-          </div>
         </td>
         <td className="px-4 py-3 text-sm text-slate-600">
           {lead.lastCorrectionDate}
@@ -707,19 +949,35 @@ function LeadRow({
           <td colSpan={6} className="bg-slate-50 px-4 py-3">
             <div className="space-y-2">
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
-                Filing History
+                Correction History
               </p>
               {lead.corrections.map((c) => (
                 <div
                   key={c.id}
-                  className="bg-white rounded-lg border px-3 py-2"
+                  className={cn(
+                    "bg-white rounded-lg border px-3 py-2",
+                    c.isCaseStudy && "border-yellow-300 bg-yellow-50/30"
+                  )}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <CorrectionBadge type={c.correctionType} />
+                      {c.correctionDetail?.isVerifiedCorrection ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                          <Shield className="h-3 w-3" /> Verified
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">
+                          Correction
+                        </span>
+                      )}
                       <span className="text-sm text-slate-700 truncate max-w-lg">
                         {c.headline}
                       </span>
+                      {c.isCaseStudy && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700">
+                          <Star className="h-3 w-3" /> Case Study
+                        </span>
+                      )}
                     </div>
                     <div className="flex items-center gap-3">
                       <span className="text-xs text-slate-400">
@@ -740,6 +998,12 @@ function LeadRow({
                   </div>
                   {c.correctionDetail && (
                     <div className="mt-2 pt-2 border-t border-slate-100 space-y-1.5">
+                      {c.correctionDetail.errorType && (
+                        <p className="text-xs">
+                          <span className="font-semibold text-slate-500">Error Type: </span>
+                          <span className="text-slate-600">{c.correctionDetail.errorType}</span>
+                        </p>
+                      )}
                       {c.correctionDetail.summary && (
                         <p className="text-xs text-slate-600 leading-relaxed">
                           <span className="font-semibold text-slate-500">Summary: </span>

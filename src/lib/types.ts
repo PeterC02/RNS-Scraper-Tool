@@ -3,7 +3,18 @@ export interface CorrectionDetail {
   bodyExcerpt: string;
   originalText?: string;
   correctedText?: string;
+  errorType?: string;
+  originalFilingDate?: string;
+  isVerifiedCorrection: boolean;
   fetchedAt: string;
+}
+
+export interface AuditFirmInfo {
+  auditFirm: string;
+  companiesHouseUrl: string;
+  companyNumber: string;
+  lookupDate: string;
+  accountsDate?: string;
 }
 
 export interface RnsAnnouncement {
@@ -16,8 +27,10 @@ export interface RnsAnnouncement {
   category: string;
   url: string;
   source: string;
-  correctionType: "Correction" | "Replacement" | "Amendment";
+  correctionType: "Correction";
   correctionDetail?: CorrectionDetail;
+  auditFirm?: AuditFirmInfo;
+  isCaseStudy?: boolean;
 }
 
 export interface ScrapeResult {
@@ -35,6 +48,14 @@ export interface LeadCompany {
   corrections: RnsAnnouncement[];
   lastCorrectionDate: string;
   correctionTypes: string[];
+  auditFirm?: AuditFirmInfo;
+}
+
+export interface AuditFirmSummary {
+  auditFirm: string;
+  correctionCount: number;
+  clientCount: number;
+  clients: LeadCompany[];
 }
 
 export interface DashboardStats {
@@ -42,4 +63,6 @@ export interface DashboardStats {
   uniqueCompanies: number;
   todayCorrections: number;
   mostFrequentOffender: string;
+  auditFirmCount: number;
+  topAuditFirm: string;
 }

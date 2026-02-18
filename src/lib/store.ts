@@ -17,11 +17,35 @@ async function ensureDir() {
   } catch {}
 }
 
+/**
+ * Migrate old data: filter out non-corrections (Replacement/Amendment),
+ * normalise correctionType to "Correction", add missing isVerifiedCorrection.
+ */
+function migrateData(data: StoredData): StoredData {
+  data.announcements = data.announcements
+    .filter((a) => {
+      const lower = a.headline.toLowerCase();
+      // Only keep genuine corrections
+      return lower.includes("correction") || lower.includes("corrected");
+    })
+    .map((a) => {
+      // Force correctionType to "Correction"
+      (a as any).correctionType = "Correction";
+      // Ensure correctionDetail has isVerifiedCorrection
+      if (a.correctionDetail && a.correctionDetail.isVerifiedCorrection === undefined) {
+        a.correctionDetail.isVerifiedCorrection = true;
+      }
+      return a;
+    });
+  return data;
+}
+
 export async function loadStore(): Promise<StoredData> {
   await ensureDir();
   try {
     const raw = await fs.readFile(DB_FILE, "utf-8");
-    return JSON.parse(raw);
+    const data = JSON.parse(raw) as StoredData;
+    return migrateData(data);
   } catch {
     return { announcements: [], lastScrapedAt: "", totalScrapeRuns: 0 };
   }
